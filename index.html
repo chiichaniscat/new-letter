@@ -123,6 +123,7 @@ h2{font-size:22px;line-height:1.3;margin:0 0 2px;font-weight:700;text-wrap:balan
 .bird2{position:absolute;left:86px;top:178px;width:92px;z-index:8;transform:translate(260px,-260px);transition:transform 1s cubic-bezier(.2,.8,.3,1)}
 .pack.pick .bird2{transform:none}
 .cap{min-height:52px}
+.postimg{display:block;width:100%;border-radius:10px;margin-top:14px;box-shadow:0 8px 24px rgba(200,160,60,.25);-webkit-touch-callout:default;user-select:auto}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(30,40,55,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
 .ov img{max-width:min(92vw,420px);max-height:70vh;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.35);-webkit-touch-callout:default}
 .ov p{color:#fff;text-align:center;margin:0;font-size:15px}.ov .th{color:#dfe7f0}
@@ -472,7 +473,7 @@ function arrived(msg) {
     <h2 style="margin-top:4px">${yes ? 'Arrived in Japan! See you on the 13th ✨' : 'Arrived in Japan! Thank you for reading ✨'}</h2>
     <div class="th">${yes ? 'ถึงญี่ปุ่นแล้ว! เจอกันวันที่ 13 นะ' : 'ถึงญี่ปุ่นแล้ว! ขอบคุณที่อ่านจนจบนะ'}</div>
     <div class="post"><div class="stamp"><svg viewBox="-40 -42 80 115" aria-hidden="true">${WOB}${C(0, 0, {eyes: yes ? 'happy' : 'dot', form: .95, core: true, s: .9})}</svg></div><div class="to">To: Ju · Japan &nbsp;·&nbsp; From: Lizzie</div><b>The 13th: ${esc(ans)}</b>${msg ? `<p>${esc(msg)}</p>` : ''}</div>
-    <p class="tiny">Last step for the bird: save this card as a picture (or copy your reply) and send it to my Instagram DMs.<br><span class="th">ขั้นสุดท้าย: บันทึกการ์ดนี้เป็นรูป หรือกดคัดลอก แล้วส่งมาในแชท IG ของฉันนะ</span></p>
+    <p class="tiny">Last step for the bird: save this card (tap the button, or press and hold the card) and send it to my Instagram DMs.<br><span class="th">ขั้นสุดท้าย: บันทึกการ์ดนี้ (กดปุ่ม หรือกดค้างที่การ์ด) แล้วส่งมาในแชท IG ของฉันนะ</span></p>
     <div class="row"><button class="next" id="save" style="margin:0">Save as picture · <small>บันทึกเป็นรูป</small></button></div>
     <div class="row"><button class="ghost" id="cp">Copy reply · <span class="th" style="margin-left:4px">คัดลอก</span></button>
     <a class="ghost" href="${esc(ig)}" target="_blank" rel="noopener">Open Instagram</a></div>
@@ -481,7 +482,15 @@ function arrived(msg) {
     try { await navigator.clipboard.writeText(text); e.currentTarget.innerHTML = 'Copied! · <span class="th" style="margin-left:4px">คัดลอกแล้ว</span>'; }
     catch (er) { e.currentTarget.innerHTML = 'Please save the picture instead'; }
   };
-  document.getElementById('save').onclick = e => savePic(yes, msg, e.currentTarget);
+  /* build the picture right away, so the save button works instantly and the card itself can be long-pressed */
+  PIC = null;
+  makePic(yes, msg).then(c => {
+    const url = c.toDataURL('image/png');
+    c.toBlob(b => { PIC = {url, file: b ? new File([b], 'reply-to-ju.png', {type: 'image/png'}) : null}; }, 'image/png');
+    const post = document.querySelector('.post');
+    if (post) { const im = new Image(); im.src = url; im.alt = 'Your reply as a postcard picture'; im.className = 'postimg'; post.replaceWith(im); }
+  }).catch(() => {});
+  document.getElementById('save').onclick = e => savePic(e.currentTarget);
   document.getElementById('again').onclick = () => { invite(); top(); };
 }
 
@@ -535,23 +544,23 @@ async function makePic(yes, msg) {
   x.fillStyle = '#a3b3c4'; x.font = '500 28px Quicksand, Mali, sans-serif'; x.fillText('delivered by bird to Japan', 150, H - 70);
   return c;
 }
-async function savePic(yes, msg, btn) {
-  const old = btn.innerHTML; btn.innerHTML = 'Making your picture… · <small>กำลังทำรูป…</small>';
-  try {
-    const c = await makePic(yes, msg);
-    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
-    const file = new File([blob], 'reply-to-ju.png', {type: 'image/png'});
-    if (navigator.canShare && navigator.canShare({files: [file]})) {
-      try { await navigator.share({files: [file]}); btn.innerHTML = old; return; } catch (e) { if (e.name === 'AbortError') { btn.innerHTML = old; return; } }
-    }
-    const url = c.toDataURL('image/png');
-    const ov = document.createElement('div'); ov.className = 'ov';
-    ov.innerHTML = `<img alt="Your reply as a postcard picture" src="${url}"><p>Press and hold the picture to save it<br><span class="th">กดค้างที่รูปเพื่อบันทึกนะ</span></p><div class="row" style="margin:0"><a class="ghost" download="reply-to-ju.png" href="${url}">Download</a><button class="ghost" id="ovx">Close · <span class="th" style="margin-left:4px">ปิด</span></button></div>`;
-    document.body.appendChild(ov);
-    ov.querySelector('#ovx').onclick = () => ov.remove();
-  } catch (e) { btn.innerHTML = 'Please take a screenshot instead · <small>แคปหน้าจอแทนนะ</small>'; return; }
-  btn.innerHTML = old;
+let PIC = null;
+function savePic(btn) {
+  if (!PIC) { btn.innerHTML = 'Almost ready, tap again · <small>รอแป๊บ แล้วกดอีกครั้ง</small>'; return; }
+  const {url, file} = PIC;
+  if (file && navigator.canShare && navigator.canShare({files: [file]})) {
+    navigator.share({files: [file]}).catch(err => { if (err && err.name !== 'AbortError') showPic(url); });
+    return;
+  }
+  showPic(url);
 }
+function showPic(url) {
+  const ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = `<img alt="Your reply as a postcard picture" src="${url}"><p>Press and hold the picture, then choose “Save to Photos”<br><span class="th">กดค้างที่รูป แล้วเลือก “บันทึกลงในรูปภาพ”</span></p><div class="row" style="margin:0"><a class="ghost" download="reply-to-ju.png" href="${url}">Download</a><button class="ghost" id="ovx">Close · <span class="th" style="margin-left:4px">ปิด</span></button></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#ovx').onclick = () => ov.remove();
+}
+
 
 const DOOR_IN = `<svg viewBox="0 0 120 170" aria-hidden="true"><rect x="10" y="10" width="100" height="158" rx="4" fill="#7f95ad"/><rect x="18" y="18" width="84" height="150" rx="2" fill="#b8c8da"/>
   <rect x="28" y="30" width="64" height="50" rx="3" fill="none" stroke="#9fb2c6" stroke-width="3"/><rect x="28" y="92" width="64" height="62" rx="3" fill="none" stroke="#9fb2c6" stroke-width="3"/>
