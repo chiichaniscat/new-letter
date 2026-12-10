@@ -13,12 +13,12 @@
    PICTURE: clouds + a pale yellow sun that grows brighter page by page
    COLOUR/TYPE: powder blue ground, slate ink, butter-yellow light; Quicksand for English, Mali for Thai
    LAYOUT: one centred paper card, choices as soft pill buttons under it */
-:root{color-scheme:light dark;--bg:light-dark(#c9d5e0,#19212d);--bg2:light-dark(#dfe6ed,#212b39);--ink:light-dark(#343f4d,#e1e7ee);--soft:light-dark(#687687,#9fadbd);--paper:light-dark(#f3f6f8,#253040);--line:light-dark(#c2cdd8,#38475b);--acc:#8fa3b8;--acc-ink:#fff;--sun:#ffe58a;--sun2:#fff4c7;--g:0}
+:root{color-scheme:light dark;--bg:light-dark(#c9d5e0,#19212d);--bg2:light-dark(#dfe6ed,#212b39);--ink:light-dark(#4a4b51,#dcdde2);--soft:light-dark(#76777d,#a9aab0);--paper:light-dark(#f3f6f8,#253040);--line:light-dark(#c2cdd8,#38475b);--acc:#8fa3b8;--acc-ink:#fff;--sun:#ffe58a;--sun2:#fff4c7;--g:0}
 body.lit{--acc:#f2c94c;--acc-ink:#3b3320}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg2),var(--bg) 70%);color:var(--ink);font:17px/1.7 Quicksand,system-ui,sans-serif;overflow-x:clip}
-.th{font-family:Mali,Quicksand,sans-serif;color:var(--soft);font-size:16px;line-height:1.8}
+.th{font-family:Mali,Quicksand,sans-serif;color:var(--soft);text-shadow:0 0 .6px rgba(70,70,80,.35);font-size:16px;line-height:1.8}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -55,6 +55,7 @@ body.lit .card{--tape:rgba(242,201,76,.5)}
 h1{font-size:clamp(32px,8vw,46px);line-height:1.1;margin:6px 0 4px;text-wrap:balance;font-weight:700}
 h2{font-size:22px;line-height:1.3;margin:0 0 2px;font-weight:700;text-wrap:balance}
 .p{margin:0 0 18px;position:relative;z-index:1}
+.p .en,h1,h2{text-shadow:0 0 .7px rgba(60,60,70,.45)}
 .p .en{margin:0}.p .th{margin:4px 0 0}
 .p+.p{padding-top:16px;border-top:1px solid var(--line)}
 .note{font-size:14px;color:var(--soft);background:var(--bg2);border-radius:10px;padding:4px 10px;display:inline-block;margin-top:6px}
@@ -95,8 +96,8 @@ h2{font-size:22px;line-height:1.3;margin:0 0 2px;font-weight:700;text-wrap:balan
 .flight{position:relative;z-index:1}
 .map{width:100%;height:auto;display:block;border-radius:20px;margin:14px 0 6px}
 .field{width:100%;min-height:110px;margin-top:10px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);font:16px/1.6 Quicksand,Mali,sans-serif;resize:vertical}
-.post{position:relative;background:linear-gradient(160deg,var(--sun2),#fffdf6 70%);color:#3b3320;border-radius:8px;padding:20px 92px 20px 20px;margin-top:14px;text-align:left;box-shadow:0 8px 24px rgba(200,160,60,.25)}
-.post .to{font-size:14px;color:#8a7a4f;margin-bottom:6px}.stamp{position:absolute;top:14px;right:14px;width:62px;height:72px;background:#fff;border:3px dotted #e7c766;border-radius:4px}.stamp svg{width:100%;height:100%}
+.post{position:relative;background:linear-gradient(160deg,var(--sun2),#fffdf6 70%);color:#4a4b51;text-shadow:0 0 .6px rgba(60,60,70,.4);border-radius:8px;padding:20px 92px 20px 20px;margin-top:14px;text-align:left;box-shadow:0 8px 24px rgba(200,160,60,.25)}
+.post .to{font-size:14px;color:#7a7b81;margin-bottom:6px}.stamp{position:absolute;top:14px;right:14px;width:62px;height:72px;background:#fff;border:3px dotted #e7c766;border-radius:4px}.stamp svg{width:100%;height:100%}
 .post b{display:block;font-size:20px}
 .post p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
@@ -113,7 +114,7 @@ h2{font-size:22px;line-height:1.3;margin:0 0 2px;font-weight:700;text-wrap:balan
 .seal::after{content:"";position:absolute;inset:10px;border:2px solid rgba(255,255,255,.6);border-radius:50%}
 .pack.sealed .seal{transform:scale(1)}
 .paper{position:absolute;left:24px;bottom:170px;width:212px;z-index:3;text-align:left;transition:transform .9s ease}
-.pp{position:relative;height:72px;padding:10px 14px;background:#fffdf7;color:#3b3320;font-size:13px;line-height:1.45;overflow:hidden;transition:transform .7s ease,background .7s;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.pp{position:relative;height:72px;padding:10px 14px;background:#fffdf7;color:#4a4b51;font-size:13px;line-height:1.45;overflow:hidden;transition:transform .7s ease,background .7s;box-shadow:0 1px 0 rgba(0,0,0,.05)}
 .pp>*{transition:opacity .3s}
 .pp.t{z-index:3;transform-origin:bottom;border-radius:4px 4px 0 0}.pp.m{z-index:1}.pp.b{z-index:2;transform-origin:top;border-radius:0 0 4px 4px}
 .pack.f1 .pp.b{transform:perspective(600px) rotateX(180deg);background:#f3ecdc}.pack.f1 .pp.b>*{opacity:0}
@@ -122,6 +123,10 @@ h2{font-size:22px;line-height:1.3;margin:0 0 2px;font-weight:700;text-wrap:balan
 .bird2{position:absolute;left:86px;top:178px;width:92px;z-index:8;transform:translate(260px,-260px);transition:transform 1s cubic-bezier(.2,.8,.3,1)}
 .pack.pick .bird2{transform:none}
 .cap{min-height:52px}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(30,40,55,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px}
+.ov img{max-width:min(92vw,420px);max-height:70vh;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.35);-webkit-touch-callout:default}
+.ov p{color:#fff;text-align:center;margin:0;font-size:15px}.ov .th{color:#dfe7f0}
+.ov .ghost{color:#fff;border-color:rgba(255,255,255,.5)}
 </style>
 
 <script>
@@ -467,15 +472,85 @@ function arrived(msg) {
     <h2 style="margin-top:4px">${yes ? 'Arrived in Japan! See you on the 13th ✨' : 'Arrived in Japan! Thank you for reading ✨'}</h2>
     <div class="th">${yes ? 'ถึงญี่ปุ่นแล้ว! เจอกันวันที่ 13 นะ' : 'ถึงญี่ปุ่นแล้ว! ขอบคุณที่อ่านจนจบนะ'}</div>
     <div class="post"><div class="stamp"><svg viewBox="-40 -42 80 115" aria-hidden="true">${WOB}${C(0, 0, {eyes: yes ? 'happy' : 'dot', form: .95, core: true, s: .9})}</svg></div><div class="to">To: Ju · Japan &nbsp;·&nbsp; From: Lizzie</div><b>The 13th: ${esc(ans)}</b>${msg ? `<p>${esc(msg)}</p>` : ''}</div>
-    <p class="tiny">Last step for the bird: copy your reply and drop it in my Instagram DMs (or screenshot this card).<br><span class="th">ขั้นสุดท้าย: กดคัดลอกแล้ววางในแชท IG ของฉัน หรือแคปหน้าจอการ์ดนี้ส่งมาก็ได้นะ</span></p>
-    <div class="row"><button class="next" id="cp" style="margin:0">Copy reply · <small>คัดลอก</small></button>
+    <p class="tiny">Last step for the bird: save this card as a picture (or copy your reply) and send it to my Instagram DMs.<br><span class="th">ขั้นสุดท้าย: บันทึกการ์ดนี้เป็นรูป หรือกดคัดลอก แล้วส่งมาในแชท IG ของฉันนะ</span></p>
+    <div class="row"><button class="next" id="save" style="margin:0">Save as picture · <small>บันทึกเป็นรูป</small></button></div>
+    <div class="row"><button class="ghost" id="cp">Copy reply · <span class="th" style="margin-left:4px">คัดลอก</span></button>
     <a class="ghost" href="${esc(ig)}" target="_blank" rel="noopener">Open Instagram</a></div>
     <div class="row"><button class="ghost" id="again">Change my answer · <span class="th" style="margin-left:4px">แก้คำตอบ</span></button></div></div>`;
   document.getElementById('cp').onclick = async e => {
-    try { await navigator.clipboard.writeText(text); e.currentTarget.innerHTML = 'Copied! · <small>คัดลอกแล้ว</small>'; }
-    catch (er) { e.currentTarget.innerHTML = 'Please screenshot instead · <small>แคปหน้าจอแทนนะ</small>'; }
+    try { await navigator.clipboard.writeText(text); e.currentTarget.innerHTML = 'Copied! · <span class="th" style="margin-left:4px">คัดลอกแล้ว</span>'; }
+    catch (er) { e.currentTarget.innerHTML = 'Please save the picture instead'; }
   };
+  document.getElementById('save').onclick = e => savePic(yes, msg, e.currentTarget);
   document.getElementById('again').onclick = () => { invite(); top(); };
+}
+
+/* draw the reply as a postcard picture */
+function wrapLines(ctx, text, maxW) {
+  const out = [];
+  for (const para of String(text).split('\n')) {
+    const seg = typeof Intl !== 'undefined' && Intl.Segmenter ? [...new Intl.Segmenter('th', {granularity: 'word'}).segment(para)].map(x => x.segment) : para.split(/(\s+)/);
+    let line = '';
+    for (const w of seg) {
+      if (ctx.measureText(line + w).width > maxW && line) { out.push(line.trimEnd()); line = w.trimStart(); }
+      else line += w;
+      while (ctx.measureText(line).width > maxW && line.length > 1) { let i = line.length; while (i > 1 && ctx.measureText(line.slice(0, i)).width > maxW) i--; out.push(line.slice(0, i)); line = line.slice(i); }
+    }
+    out.push(line);
+  }
+  return out;
+}
+async function makePic(yes, msg) {
+  try { await document.fonts.ready; } catch (e) {}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#fff1bf'); g.addColorStop(.6, '#fffdf6'); g.addColorStop(1, '#fffaf0');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(200,175,110,.18)'; x.lineWidth = 2;
+  for (let yy = 300; yy < H - 60; yy += 64) { x.beginPath(); x.moveTo(60, yy); x.lineTo(W - 60, yy); x.stroke(); }
+  x.strokeStyle = 'rgba(214,150,160,.35)'; x.beginPath(); x.moveTo(110, 0); x.lineTo(110, H); x.stroke();
+  x.setLineDash([10, 10]); x.strokeStyle = '#e7c766'; x.lineWidth = 5; x.strokeRect(W - 300, 70, 220, 250); x.setLineDash([]);
+  x.fillStyle = '#fff'; x.fillRect(W - 290, 80, 200, 230);
+  try {
+    const sv = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -42 80 115" width="400" height="575">${WOB}${C(0, 0, {eyes: yes ? 'happy' : 'dot', form: .95, core: true, s: .9})}</svg>`;
+    const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sv.replace('class="wisp"', ''));
+    await img.decode(); x.drawImage(img, W - 265, 90, 150, 216);
+    const bd = new Image(); bd.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(BIRD.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="440" height="320" '));
+    await bd.decode(); x.save(); x.translate(W - 330, H - 330); x.rotate(-.12); x.drawImage(bd, 0, 0, 230, 167);
+    x.fillStyle = '#fff6d6'; x.strokeStyle = '#d6b552'; x.lineWidth = 4; x.fillRect(150, 95, 80, 56); x.strokeRect(150, 95, 80, 56);
+    x.beginPath(); x.moveTo(150, 97); x.lineTo(190, 126); x.lineTo(230, 97); x.stroke(); x.restore();
+  } catch (e) {}
+  x.fillStyle = '#7a7b81'; x.font = '500 34px Quicksand, Mali, sans-serif';
+  x.fillText('To: Ju · Japan', 150, 130); x.fillText('From: Lizzie', 150, 182);
+  x.fillStyle = '#b8902a'; x.font = '600 32px Quicksand, Mali, sans-serif'; x.fillText('The 13th', 150, 290);
+  x.fillStyle = '#48494f'; x.font = '700 72px Quicksand, Mali, sans-serif';
+  let y = 380;
+  for (const l of wrapLines(x, pick ? pick.en : '', W - 260)) { x.fillText(l, 150, y); y += 84; }
+  x.font = '600 50px Mali, Quicksand, sans-serif'; x.fillStyle = '#6a6b71';
+  x.fillText(pick ? pick.th : '', 150, y - 10); y += 90;
+  if (msg) {
+    x.fillStyle = '#505157'; x.font = '500 44px Quicksand, Mali, sans-serif';
+    for (const l of wrapLines(x, msg, W - 260).slice(0, 12)) { x.fillText(l, 150, y); y += 64; }
+  }
+  x.fillStyle = '#a3b3c4'; x.font = '500 28px Quicksand, Mali, sans-serif'; x.fillText('delivered by bird to Japan', 150, H - 70);
+  return c;
+}
+async function savePic(yes, msg, btn) {
+  const old = btn.innerHTML; btn.innerHTML = 'Making your picture… · <small>กำลังทำรูป…</small>';
+  try {
+    const c = await makePic(yes, msg);
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    const file = new File([blob], 'reply-to-ju.png', {type: 'image/png'});
+    if (navigator.canShare && navigator.canShare({files: [file]})) {
+      try { await navigator.share({files: [file]}); btn.innerHTML = old; return; } catch (e) { if (e.name === 'AbortError') { btn.innerHTML = old; return; } }
+    }
+    const url = c.toDataURL('image/png');
+    const ov = document.createElement('div'); ov.className = 'ov';
+    ov.innerHTML = `<img alt="Your reply as a postcard picture" src="${url}"><p>Press and hold the picture to save it<br><span class="th">กดค้างที่รูปเพื่อบันทึกนะ</span></p><div class="row" style="margin:0"><a class="ghost" download="reply-to-ju.png" href="${url}">Download</a><button class="ghost" id="ovx">Close · <span class="th" style="margin-left:4px">ปิด</span></button></div>`;
+    document.body.appendChild(ov);
+    ov.querySelector('#ovx').onclick = () => ov.remove();
+  } catch (e) { btn.innerHTML = 'Please take a screenshot instead · <small>แคปหน้าจอแทนนะ</small>'; return; }
+  btn.innerHTML = old;
 }
 
 const DOOR_IN = `<svg viewBox="0 0 120 170" aria-hidden="true"><rect x="10" y="10" width="100" height="158" rx="4" fill="#7f95ad"/><rect x="18" y="18" width="84" height="150" rx="2" fill="#b8c8da"/>
