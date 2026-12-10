@@ -369,8 +369,6 @@ function invite() {
         <label for="msg">Write something back (optional) · <span class="th">เขียนอะไรกลับมาก็ได้นะ</span></label>
         <textarea id="msg" class="field" maxlength="600" placeholder="…"></textarea>
         <div class="center"><button class="next" id="send">Send it by bird · <small>ส่งไปกับนก</small></button></div></div>`;
-      try { const d = localStorage.getItem('lz-draft'); if (d) document.getElementById('msg').value = d; } catch (e) {}
-      document.getElementById('msg').oninput = e => { try { localStorage.setItem('lz-draft', e.target.value); } catch (er) {} };
       document.getElementById('send').onclick = () => fly(document.getElementById('msg').value.trim());
     }
   });
@@ -505,6 +503,7 @@ function intro() {
     document.getElementById('back').onclick = intro;
   };
 }
+try { localStorage.removeItem('lz-draft'); } catch (e) {}
 intro();
 }
 </script>
