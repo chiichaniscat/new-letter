@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You have a new letter</title>
+<meta name="claude:search" content="A soft, choose-your-path letter game in English and Thai. The reader taps small answers to unfold a long personal letter page by page, then answers an invitation and sends a reply carried by a bird across a little map to Japan. Pale blue clouds with a warm yellow light that grows as the story goes on.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Mali:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, tired but hopeful; a quiet letter, not a quiz show
+   IDEA: a folded paper letter drifting through a soft blue sky
+   PICTURE: clouds + a pale yellow sun that grows brighter page by page
+   COLOUR/TYPE: powder blue ground, slate ink, butter-yellow light; Quicksand for English, Mali for Thai
+   LAYOUT: one centred paper card, choices as soft pill buttons under it */
+:root{color-scheme:light dark;--bg:light-dark(#c9d5e0,#19212d);--bg2:light-dark(#dfe6ed,#212b39);--ink:light-dark(#343f4d,#e1e7ee);--soft:light-dark(#687687,#9fadbd);--paper:light-dark(#f3f6f8,#253040);--line:light-dark(#c2cdd8,#38475b);--acc:#8fa3b8;--acc-ink:#fff;--sun:#ffe58a;--sun2:#fff4c7;--g:0}
+body.lit{--acc:#f2c94c;--acc-ink:#3b3320}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg2),var(--bg) 70%);color:var(--ink);font:17px/1.7 Quicksand,system-ui,sans-serif;overflow-x:clip}
+.th{font-family:Mali,Quicksand,sans-serif;color:var(--soft);font-size:16px;line-height:1.8}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sun{position:absolute;right:-12vmax;top:-14vmax;width:56vmax;height:56vmax;border-radius:50%;background:radial-gradient(circle,var(--sun2) 0,var(--sun) 22%,rgba(255,229,138,.35) 45%,rgba(255,229,138,0) 70%);opacity:calc(.08 + var(--g)*.92);transform:scale(calc(.55 + var(--g)*.6));transition:opacity 1.6s ease,transform 1.6s ease}
+.cl{position:absolute;fill:light-dark(#eef2f5,#2a3544);opacity:.7;animation:drift 60s linear infinite}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+</style>
+<div class="sky" aria-hidden="true">
+  <div class="sun"></div>
+  <svg width="0" height="0"><defs><symbol id="cloud" viewBox="0 0 200 90"><path d="M30 80c-17 0-28-11-28-24s12-24 27-23c4-17 19-29 38-29 17 0 31 10 37 24 5-3 11-5 17-5 19 0 34 14 34 31 0 1 0 2 0 3 15 1 26 11 26 23 0 0-1 0-1 0z"/></symbol></defs></svg>
+  <svg class="cl" style="top:12%;width:180px;animation-duration:70s" viewBox="0 0 200 90"><use href="#cloud"/></svg>
+  <svg class="cl" style="top:44%;width:240px;animation-duration:95s;animation-delay:-40s" viewBox="0 0 200 90"><use href="#cloud"/></svg>
+  <svg class="cl" style="top:78%;width:150px;animation-duration:80s;animation-delay:-20s" viewBox="0 0 200 90"><use href="#cloud"/></svg>
+  <svg class="cl" style="top:28%;width:120px;animation-duration:60s;animation-delay:-50s;opacity:.6" viewBox="0 0 200 90"><use href="#cloud"/></svg>
+</div>
+
+<style>
+main{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:max(28px,5vh) 18px 48px;min-height:100vh;display:flex;flex-direction:column}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:18px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .4s,width .4s}
+.dots i.on{background:var(--acc);width:20px;border-radius:5px}
+.card{--rule:light-dark(#e2e8ee,#2e3a4c);--tape:rgba(160,180,202,.55);background:linear-gradient(90deg,transparent 26px,light-dark(rgba(214,160,170,.35),rgba(214,160,170,.18)) 26px 27px,transparent 27px),repeating-linear-gradient(transparent 0 28px,var(--rule) 28px 29px),var(--paper);background-position:0 0,0 46px;border-radius:6px;padding:clamp(30px,6vw,44px) clamp(20px,5vw,36px) clamp(26px,5vw,36px) clamp(38px,7vw,48px);box-shadow:0 1px 2px rgba(40,55,75,.12),0 16px 36px rgba(60,80,110,.18);position:relative}
+body.lit .card{--tape:rgba(242,201,76,.5)}
+.card::before,.card::after{content:"";position:absolute;top:-11px;width:92px;height:24px;background:var(--tape);pointer-events:none;transition:background 1s;clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%)}
+.card::before{left:18px;transform:rotate(-6deg)}.card::after{right:18px;transform:rotate(5deg)}
+.scene{animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.1;margin:6px 0 4px;text-wrap:balance;font-weight:700}
+h2{font-size:22px;line-height:1.3;margin:0 0 2px;font-weight:700;text-wrap:balance}
+.p{margin:0 0 18px;position:relative;z-index:1}
+.p .en{margin:0}.p .th{margin:4px 0 0}
+.p+.p{padding-top:16px;border-top:1px solid var(--line)}
+.note{font-size:14px;color:var(--soft);background:var(--bg2);border-radius:10px;padding:4px 10px;display:inline-block;margin-top:6px}
+.q{margin-top:26px;text-align:center;position:relative;z-index:1}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.opt{min-height:48px;padding:8px 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg2);line-height:1.3;transition:transform .15s,background .2s,border-color .2s}
+.opt small{display:block;font-family:Mali,sans-serif;color:var(--soft);font-size:14px}
+.opt:hover{transform:translateY(-2px);border-color:var(--acc)}
+.opt.sel{background:var(--bg2);border-color:var(--acc)}body.lit .opt.sel{background:var(--sun2);color:#3b3320}body.lit .opt.sel small{color:#6b5d35}
+.reply{margin-top:16px;animation:rise .5s ease both}
+.next{margin-top:14px;min-height:50px;padding:10px 26px;border:0;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:700;box-shadow:0 6px 18px rgba(80,100,130,.25);transition:background .8s}body.lit .next{box-shadow:0 6px 18px rgba(242,201,76,.4)}
+.next small{font-family:Mali,sans-serif;font-weight:500}
+.letter{width:120px;margin:4px auto 10px;display:block}
+.center{text-align:center}
+.back{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;margin:-6px 0 6px -6px;border:0;border-radius:999px;background:transparent;color:var(--soft);font-size:15px}
+.back:hover{background:var(--bg2)}.back small{font-family:Mali,sans-serif}
+</style>
+<main>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="card"><div id="stage" aria-live="polite">
+    <div class="scene center"><h1>A letter for Lizzie</h1><p class="th" style="margin:0">จดหมายถึงลิซซี่</p></div>
+  </div></div>
+</main>
+
+<style>
+.wisp{animation:bob 4.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+.drift{animation:dr 6s ease-in-out infinite}.d1{animation-duration:7.5s;animation-delay:-2s}.d2{animation-duration:5s;animation-delay:-4s}@keyframes dr{50%{transform:translate(4px,-6px);opacity:.15}}
+.art{display:block;width:100%;max-width:400px;height:auto;margin:0 auto 14px;position:relative;z-index:1}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;position:relative;z-index:1}
+.door{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:18px;transition:transform .2s}
+.door svg{width:100%;max-width:150px;height:auto;filter:drop-shadow(0 8px 14px rgba(60,90,130,.18))}
+.door:hover{transform:translateY(-4px)}
+.door b{font-size:17px}.door small{font-family:Mali,sans-serif;color:var(--soft);font-size:15px}
+.door .lt{transition:opacity .3s}.door:hover .lt{opacity:1}
+</style>
+
+<style>
+.flight{position:relative;z-index:1}
+.map{width:100%;height:auto;display:block;border-radius:20px;margin:14px 0 6px}
+.field{width:100%;min-height:110px;margin-top:10px;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);font:16px/1.6 Quicksand,Mali,sans-serif;resize:vertical}
+.post{position:relative;background:linear-gradient(160deg,var(--sun2),#fffdf6 70%);color:#3b3320;border-radius:8px;padding:20px 92px 20px 20px;margin-top:14px;text-align:left;box-shadow:0 8px 24px rgba(200,160,60,.25)}
+.post .to{font-size:14px;color:#8a7a4f;margin-bottom:6px}.stamp{position:absolute;top:14px;right:14px;width:62px;height:72px;background:#fff;border:3px dotted #e7c766;border-radius:4px}.stamp svg{width:100%;height:100%}
+.post b{display:block;font-size:20px}
+.post p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.ghost{min-height:48px;padding:8px 20px;border-radius:999px;border:2px solid var(--line);background:transparent;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.tiny{font-size:14px;color:var(--soft);margin-top:10px}
+</style>
+
+<script>
+{
+/* ---------- Set your Instagram username here (without @) ---------- */
+const IG = "mikanbakka";
+
+const P = [
+ {en:"Hey, how are you doing?", th:"สวัสดีค่ะ ช่วงนี้เป็นยังไงบ้างคะ? สบายดีมั้ย?"},
+ {en:"Sorry I didn't reply to your messages, and sorry for making you worry. I'm okay. Well, honestly... not really.", th:"ขอโทษที่ไม่ได้ตอบข้อความของคุณ ขอโทษที่ทำให้คุณเป็นห่วงนะ ฉันสบายดี จริงๆก็... ไม่ค่อยเท่าไหร่", note:"ไม่ค่อยเท่าไหร่: “not really / not so much”, a soft way to say things aren't great"},
+ {en:"Now that I'm back to living alone, I feel even more lost in life than before, and lonely too... I tried changing my mindset at work, focusing on my job and putting more care into it than before.", th:"ตอนนี้พอได้กลับมาอยู่คนเดียวฉันรู้สึกสับสนในชีวิตยิ่งกว่าเดิม แล้วก็เหงาน่ะ... ฉันลองเปลี่ยนมายเซ็ทในการทำงานดู โฟกัสกับการทำงาน ใส่ใจให้มากขึ้นกว่าเดิม"},
+ {en:"But I still feel like what I'm doing, the people around me, the way of thinking, and the company culture here just aren't me. Today I had a meeting with my friends from university. We were in the same club and have been working on a project together, but today we decided to go our ways, do what we really want to do.", th:"แต่ฉันก็รู้สึกว่าสิ่งที่ตัวเองทำ สังคมที่อยู่ แนวความคิด วัฒนธรรมองค์กรที่นี่มันไม่ใช่ตัวฉันอยู่ดี วันนี้ฉันไปประชุมกับเพื่อนๆสมัยมหาลัย เราอยู่ชมรมเดียวกัน แล้วเราก็ทำโปรเจคด้วยกันอยู่ แต่วันนี้พวกเราตัดสินใจที่จะแยกกันไปทำสิ่งที่อยากทำ"},
+ {en:"My friend asked me what I want to do, and why I want to start a business. You know what? It's so funny that I couldn't even answer what I want to do 55555 But one thing I know for sure is that I want freedom. I don't want to leave my whole life in someone else's hands. I want to go out and see the world, and give myself more chances to do things I've never done before.", th:"เพื่อนฉันเขาถามฉันว่าฉันอยากทำอะไร ทำไมถึงอยากทำธุรกิจ คุณรู้มั้ย มันน่าตลกมากที่ฉันตอบไม่ได้ด้วยซ้ำว่าฉันอยากทำอะไร55555 แต่ที่แน่ๆฉันอยากมีอิสระ ฉันไม่อยากเอาชีวิตทั้งชีวิตไปฝากไว้ที่ใคร ฉันอยากออกไปเจอโลกกว้าง เพิ่มโอกาสให้ตัวเองทำในสิ่งที่ไม่เคยทำเยอะๆ", note:"ไปเจอโลกกว้าง: literally “go meet the wide world”, meaning to go out and see the world"},
+ {en:"But something keeps holding me back, or maybe it's just me. What's stopping me from finally taking action? What excuses do I keep making for myself? I ask myself these questions every single day, over and over. I can picture myself doing something that's truly my own and it's so weird how I can imagine it so clearly in my head, but in real life I never actually do it.", th:"แต่มันมีอะไรบางอย่างมาถ่วงตัวฉันเอาไว้ หรือมันอาจจะเป็นตัวฉันเองก็ได้ อะไรมันทำให้ฉันไม่กล้าลงมือซักที อะไรมันคือข้ออ้างที่ฉันหาให้ตัวเองตลอดเวลา ฉันตั้งคำถามแบบนี้กับตัวเองทุกวัน ซ้ำๆ นึกภาพในหัวของตัวเองได้ลองทำอะไรที่เป็นของตัวเองจริงๆ น่าแปลกที่ในหัวมันนึกได้ แต่ความเป็นจริงกลับไม่ลงมือทำมัน", note:"ลงมือ (ทำ): literally “put your hand down (to it)”, meaning to finally take action"},
+ {en:"My friend offered to let me cook and sell Thai food at his restaurant, and I said yes. I just feel like I need to start doing something. Everyone around me is moving forward, and I'm the only one standing still. Now that I've got this chance, I want to give it everything I've got. Even if I end up losing money, I think it'll definitely be a good experience.", th:"เพื่อนฉัน เขาเสนอว่าให้ฉันลองมาทำอาหารไทยขายที่ร้านเขา ฉันเลยตอบตกลงไป ฉันแค่รู้สึกว่าฉันต้องลงมือทำอะไรซักอย่าง คนรอบตัวฉันกำลังเดินไปข้างหน้า มีแต่ตัวฉันที่ยืนนิ่ง แล้วตอนนี้ฉันได้โอกาสมาแล้ว ฉันอยากจะลองทำให้มันเต็มที่ที่สุด ต่อให้มันอาจจะขาดทุน แต่ฉันคิดว่ามันจะต้องเป็นประสบการณ์ที่ดีแน่ๆ", note:"ขาดทุน: literally “lacking capital”, meaning to lose money in business"},
+ {en:"If it helps me grow, that would be great. If I become mature and stable enough, maybe Lizzie will see that I'm someone she can trust, and maybe she'll want to invest in my business someday!", th:"ถ้ามันทำให้ฉันโตขึ้นก็คงดี ถ้าฉันโตพอ มั่นคงพอ ลิซซี่อาจจะเห็นว่าฉันน่าเชื่อถือ อาจจะทำให้เธออยากลงทุนกับฉันก็ได้"},
+ {en:"Sorry for writing so much, you probably feel like you're reading a novel 55555 Ughhhh, I'm talking about myself way too much again... sorry 🥲", th:"ขอโทษนะพิมพ์ซะยาว คุณคงนึกว่าคุณอ่านนิยายอยู่แน่เลย5555 ให้ตายเถอะฉันพูดเรื่องตัวเองเยอะเกินไปอีกแล้ว... ขอโทษนะ🥲", note:"ให้ตายเถอะ: literally “let me die”, used like “ugh!” or “oh my god”"},
+ {en:"I hope Lizzie is happy and having fun every day.", th:"ฉันหวังว่าลิซซี่จะมีความสุข แล้วก็สนุกในทุกๆวันนะ"}
+];
+
+/* each page: paragraphs to show, glow level, then a question to turn the page */
+const S = [
+ {pre:{en:"Before you read… how are you today?",th:"ก่อนอ่าน… วันนี้เป็นยังไงบ้าง?"}, paras:[], g:0,
+  q:null, opts:[
+   {en:"I'm good!",th:"สบายดี!",r:{en:"Yay, that makes me happy ☺",th:"เย้ ดีใจจัง"}},
+   {en:"A bit tired",th:"เหนื่อยนิดหน่อย",r:{en:"Me too… let's rest together for a bit.",th:"ฉันก็เหมือนกัน… พักด้วยกันแป๊บนึงนะ"}},
+   {en:"Hungry 😆",th:"หิว",r:{en:"Have you had a really yummy steak yet?",th:"เธอได้กินสเต๊กแซ่บๆ รึยัง?"}}]},
+ {paras:[0,1], g:0, q:{en:"Want to hear what's been going on?",th:"อยากฟังไหมว่าช่วงนี้เป็นยังไง?"}, opts:[
+   {en:"Tell me",th:"เล่ามาเลย",r:{en:"Okay… here it goes.",th:"โอเค… เริ่มเลยนะ"}},
+   {en:"I'm listening",th:"ฟังอยู่นะ",r:{en:"Thank you. Really.",th:"ขอบคุณนะ จริงๆ"}}]},
+ {paras:[2], g:0, q:{en:"Keep reading?",th:"อ่านต่อไหม?"}, opts:[
+   {en:"Keep going",th:"ต่อเลย",r:{en:"Okay!",th:"โอเค!"}},
+   {en:"Let me make tea first",th:"ขอชงชาก่อน",r:{en:"Good idea. I'll wait ☕",th:"ดีเลย รอนะ"}}]},
+ {paras:[3], g:0, q:{en:"Guess what my friend asked me?",th:"ทายสิ เพื่อนถามฉันว่าอะไร?"}, opts:[
+   {en:"What you want to do?",th:"อยากทำอะไร?",r:{en:"Yes! …and one more thing.",th:"ใช่! …แล้วก็อีกเรื่องนึง"}},
+   {en:"Why a business?",th:"ทำไมอยากทำธุรกิจ?",r:{en:"Yes! …and one more thing.",th:"ใช่! …แล้วก็อีกเรื่องนึง"}}]},
+ {paras:[4], g:0, q:{en:"Do you ever feel stuck like that?",th:"เธอเคยรู้สึกติดอยู่กับที่แบบนี้ไหม?"}, opts:[
+   {en:"Sometimes",th:"บางที",r:{en:"Then maybe we understand each other a little.",th:"งั้นเราก็คงเข้าใจกันนิดนึงนะ"}},
+   {en:"Yes, a lot",th:"ใช่ บ่อยเลย",r:{en:"Then you're not alone either.",th:"งั้นเธอก็ไม่ได้อยู่คนเดียวนะ"}},
+   {en:"Not really",th:"ไม่ค่อย",r:{en:"Teach me your secret 55555",th:"สอนหน่อย 55555"}}]},
+ {paras:[5], g:0, q:{en:"But then… something happened.",th:"แต่แล้ว… ก็มีบางอย่างเกิดขึ้น"}, opts:[
+   {en:"What happened?!",th:"เกิดอะไรขึ้น?!",r:{en:"I think it might be a chance… maybe..?",th:"ฉันคิดว่ามันน่าจะเป็นโอกาส ละมั้ง..?"}}]},
+ {paras:[6], g:.7, q:{en:"Will you cheer for me?",th:"เชียร์ฉันหน่อยได้ไหม?"}, opts:[
+   {en:"Fighting!",th:"สู้ๆ!",r:{en:"Hehe, I got it. Thank you!",th:"ได้รับแล้ว ขอบคุณนะ!"}},
+   {en:"You can do it",th:"เธอทำได้",r:{en:"Okay, I'll believe you.",th:"โอเค ฉันจะเชื่อเธอนะ"}}]},
+ {paras:[7], g:.8, q:{en:"Would you invest in me? 👀",th:"จะลงทุนกับฉันไหม?"}, opts:[
+   {en:"Show me the menu first",th:"ขอดูเมนูก่อน",r:{en:"Send me a dish you like, I'll try making it!",th:"เสนอเมนูที่คุณชอบมาได้นะ ฉันจะลองทำดู!"}},
+   {en:"Maybe someday",th:"สักวันนะ",r:{en:"I'll remember that 55555",th:"จำไว้แล้วนะ 55555"}}]},
+ {paras:[8,9], g:.92, q:{en:"One more page…",th:"อีกหน้านึง…"}, opts:[
+   {en:"What is it?",th:"อะไรเหรอ?",r:{en:"A question for you.",th:"มีคำถามจะถาม"}}]}
+];
+const INV = {en:"By the way, do you have any plans on the 13th? Want to play Minecraft or draw together?", th:"จะว่าไป วันที่13คุณมีแพลนทำอะไรมั้ย อยากเล่นมายคราฟหรือวาดรูปด้วยกันมั้ย?"};
+const RS = [
+ {k:"yes",en:"Minecraft!",th:"เล่นมายคราฟ"},
+ {k:"yes",en:"Let's draw!",th:"วาดรูปกัน"},
+ {k:"yes",en:"Both!",th:"ทั้งสองอย่าง"},
+ {k:"no",en:"Sorry, I can't",th:"ขอโทษนะ ไม่ว่าง"}
+];
+
+
+const INK = '#2d3b52';
+const EY = {
+  dot: `<circle cx="-8" cy="-3" r="3.4" fill="${INK}"/><circle cx="8" cy="-3" r="3.4" fill="${INK}"/><circle cx="-6.8" cy="-4.4" r="1.2" fill="#fff"/><circle cx="9.2" cy="-4.4" r="1.2" fill="#fff"/>`,
+  happy: `<path d="M-11-2q3-5 6 0M5-2q3-5 6 0" stroke="${INK}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`,
+  shut: `<path d="M-11-4q3 4 6 0M5-4q3 4 6 0" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+  tired: `<path d="M-11-5h6M5-5h6" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><circle cx="-8" cy="-2" r="2.2" fill="${INK}"/><circle cx="8" cy="-2" r="2.2" fill="${INK}"/>`,
+  sad: `<path d="M-13-8l6-3M13-8l-6-3" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/><circle cx="-8" cy="-2" r="3" fill="${INK}"/><circle cx="8" cy="-2" r="3" fill="${INK}"/><circle cx="-7" cy="-3.2" r="1" fill="#fff"/><circle cx="9" cy="-3.2" r="1" fill="#fff"/>`,
+  cry: `<path d="M-14-8l7-4M14-8l-7-4" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/><path d="M-11-3q3 3 6 0M5-3q3 3 6 0" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-9 1q-3 5 0 7q3-2 0-7zM9 1q-3 5 0 7q3-2 0-7z" fill="#8fc3ee"/>`
+};
+const MO = {
+  smile: `<path d="M-6 9q3 4 6 0q3 4 6 0" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+  flat: `<path d="M-4 10h8" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`,
+  sad: `<path d="M-5 13q5-5 10 0" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+  o: `<ellipse cx="0" cy="11" rx="2.6" ry="3" fill="${INK}"/>`,
+  big: `<path d="M-7 8q7 4 14 0q-1 9-7 9t-7-9z" fill="#7a3b3b"/><path d="M-3.5 13q3.5-3 7 0q0 5-3.5 5t-3.5-5z" fill="#ec9aa5"/>`
+};
+const AR = {
+  down: 'M-13 38q-6 10-5 18M13 38q6 10 5 18',
+  wave: 'M-13 38q-6 10-5 18M13 38q14-6 17-22',
+  up: 'M-13 38q-14-6-17-22M13 38q14-6 17-22',
+  hold: 'M-13 38q2 14 9 16M13 38q-2 14-9 16'
+};
+/* soft scalloped outline for fluffy fur */
+function fluff(rx, ry, cy, n, k) {
+  const pt = t => [Math.cos(t) * rx, cy + Math.sin(t) * ry];
+  let d = '';
+  for (let i = 0; i <= n; i++) {
+    const t = i / n * Math.PI * 2, [x, y] = pt(t);
+    if (!i) { d = `M${x.toFixed(1)} ${y.toFixed(1)}`; continue; }
+    const m = (i - .5) / n * Math.PI * 2, c = 1 + k / Math.min(rx, ry);
+    d += `Q${(Math.cos(m) * rx * c).toFixed(1)} ${(cy + Math.sin(m) * ry * c).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  return d + 'z';
+}
+const INKL = '#2b2a30';
+const HEAD = fluff(27, 22, 0, 13, 4.6), BODY = fluff(20, 21, 44, 11, 3.8);
+const EY2 = {
+  dot: `<circle cx="-9" cy="-2" r="2.5" fill="${INKL}"/><circle cx="9" cy="-2" r="2.5" fill="${INKL}"/>`,
+  happy: `<path d="M-12-1q3-4 6 0M6-1q3-4 6 0" stroke="${INKL}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+  shut: `<path d="M-12-3q3 3 6 0M6-3q3 3 6 0" stroke="${INKL}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
+  tired: `<path d="M-12-4h6M6-4h6" stroke="${INKL}" stroke-width="2" stroke-linecap="round"/><circle cx="-9" cy="-1" r="1.8" fill="${INKL}"/><circle cx="9" cy="-1" r="1.8" fill="${INKL}"/>`,
+  sad: `<path d="M-14-7l6-3M14-7l-6-3" stroke="${INKL}" stroke-width="1.8" stroke-linecap="round"/><circle cx="-9" cy="-1" r="2.4" fill="${INKL}"/><circle cx="9" cy="-1" r="2.4" fill="${INKL}"/>`,
+  cry: `<path d="M-15-7l7-4M15-7l-7-4" stroke="${INKL}" stroke-width="1.8" stroke-linecap="round"/><path d="M-12-2q3 3 6 0M6-2q3 3 6 0" stroke="${INKL}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-10 2q-3 5 0 7q3-2 0-7zM10 2q-3 5 0 7q3-2 0-7z" fill="#8fc3ee" stroke="${INKL}" stroke-width=".8"/>`
+};
+const MO2 = {
+  smile: `<path d="M-5 9q2.5 3 5 0q2.5 3 5 0" stroke="${INKL}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`,
+  flat: `<path d="M-4 10h8" stroke="${INKL}" stroke-width="1.9" stroke-linecap="round"/>`,
+  sad: `<path d="M-5 13q5-5 10 0" stroke="${INKL}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`,
+  o: `<ellipse cx="0" cy="11" rx="2.4" ry="2.8" fill="${INKL}"/>`,
+  big: `<path d="M-5 8q2.5 3 5 0q2.5 3 5 0" stroke="${INKL}" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M-3.5 10q3.5 2 7 0v5q0 5-3.5 5t-3.5-5z" fill="#f2a3b1" stroke="${INKL}" stroke-width="1.6"/>`
+};
+const HANDS = {down: [[-18, 57], [18, 57]], wave: [[-18, 57], [31, 15]], up: [[-31, 15], [31, 15]], hold: [[-4, 54], [4, 54]]};
+const ink = `stroke="#6b7788" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+/* the little me: a cloud of blue smoke that keeps trying to take shape.
+   form 0 = drifting apart, lost; form 1 = finally gathered, with a warm core */
+const PUFFS = [[0, 10, 22], [-17, 0, 14], [15, -4, 15], [1, -14, 12], [-10, 22, 12], [12, 20, 11], [-22, 14, 9], [22, 8, 9]];
+const STRAY = [[-46, -12, 6], [44, -22, 5], [-38, 34, 5], [40, 36, 6], [-8, -40, 4], [30, -40, 3.5]];
+function C(x, y, o = {}) {
+  const s = o.s || 1, f = o.form ?? .3, spread = 1 + (1 - f) * .85, r = .7 + f * .35;
+  const c1 = '#8fb1d8', c2 = '#c3d7ee';
+  const puffs = PUFFS.map(([px, py, pr], i) => `<circle cx="${(px * spread).toFixed(1)}" cy="${(10 + (py - 10) * spread).toFixed(1)}" r="${(pr * r).toFixed(1)}" fill="${i % 3 ? c1 : c2}" opacity="${(.6 + f * .35).toFixed(2)}"/>`).join('');
+  const nStray = Math.round((1 - f) * STRAY.length);
+  const stray = STRAY.slice(0, nStray).map(([px, py, pr], i) => `<circle class="drift d${i % 3}" cx="${px}" cy="${py + 10}" r="${pr}" fill="${c1}" opacity="${(.25 + f * .3).toFixed(2)}"/>`).join('');
+  const swirl = f < .4 ? `<path d="M30-30q8-6 4-12q-6-4-10 2q-2 6 4 6" stroke="${c1}" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/><path d="M-36-20q-6-6-1-11q6-3 8 3" stroke="${c1}" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>` : '';
+  const core = o.core ? `<circle cx="0" cy="8" r="${12 + f * 6}" fill="url(#core)"/>` : '';
+  const eyes = o.eyes ? `<g transform="translate(0 6) scale(.75)" opacity="${(.55 + f * .4).toFixed(2)}">${EY2[o.eyes]}</g>` : '';
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="wisp">
+    <ellipse cx="0" cy="62" rx="${14 + f * 8}" ry="3" fill="rgba(45,59,82,.08)"/>
+    ${swirl}<g filter="url(#${f > .6 ? 'smokeB' : 'smoke'})">${stray}${puffs}<path d="M-2 34q-8 10 2 16q8 4 4-4" stroke="${c1}" stroke-width="${6 + f * 4}" fill="none" stroke-linecap="round" opacity="${(.4 + f * .5).toFixed(2)}"/></g>
+    ${core}${eyes}
+  </g></g>`;
+}
+/* a faceless friend seen from behind, walking away */
+function W(x, y, o = {}) {
+  const s = o.s || 1, sh = o.shirt || '#a3afbe', dir = o.dir || 1;
+  return `<g transform="translate(${x} ${y}) scale(${s * dir} ${s}) rotate(${-6})" opacity=".9">
+    <ellipse cx="0" cy="84" rx="16" ry="3.5" fill="rgba(45,59,82,.1)"/>
+    <path d="M-5 56l-6 27" stroke="#6f7a89" stroke-width="9" stroke-linecap="round"/><path d="M5 56l3 22" stroke="#6f7a89" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-15 34q-6 12-3 22M15 34q4 12 9 20" stroke="${sh}" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M-16 60q-2-34 16-34t16 34z" fill="${sh}"/>
+    <path d="M-6 30q6 3 12 0" stroke="rgba(0,0,0,.08)" stroke-width="3" fill="none"/>
+    <rect x="-5" y="16" width="10" height="10" rx="3" fill="#ecd2bb"/>
+    <ellipse cy="2" rx="15" ry="17" fill="${o.hair || '#4a4650'}"/>
+    <ellipse cx="-15" cy="6" rx="3" ry="4.5" fill="#ecd2bb"/><ellipse cx="15" cy="6" rx="3" ry="4.5" fill="#ecd2bb"/>
+  </g>`;
+}
+/* an ordinary guy (friends), same hand-drawn ink */
+function H(x, y, o = {}) {
+  const s = o.s || 1, sh = o.shirt || '#9fb3c8', hair = o.hair || '#3a3434', sk = '#f6dcc6';
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <ellipse cx="0" cy="86" rx="22" ry="4" fill="rgba(45,59,82,.1)"/>
+    <rect x="-10" y="56" width="9" height="28" rx="4" fill="#77849a" ${ink}/><rect x="1" y="56" width="9" height="28" rx="4" fill="#77849a" ${ink}/>
+    <path d="M-15 34q-8 12-7 22M15 34q10-6 14-20" stroke="${INKL}" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-15 34q-8 12-7 22M15 34q10-6 14-20" stroke="${sh}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M-17 60q-1-34 17-34t17 34z" fill="${sh}" ${ink}/>
+    <circle cx="29" cy="12" r="4" fill="${sk}" ${ink}/><circle cx="-22" cy="58" r="4" fill="${sk}" ${ink}/>
+    <ellipse cy="2" rx="17" ry="19" fill="${sk}" ${ink}/>
+    <path d="${o.style === 2 ? 'M-18 4q-3-26 18-26t18 22q-8-10-20-8q-8 2-16 12z' : 'M-18 2q0-24 18-24t18 24q-4-10-10-12q-10 6-26 12z'}" fill="${hair}" ${ink}/>
+    <circle cx="-6" cy="4" r="2.2" fill="${INKL}"/><circle cx="6" cy="4" r="2.2" fill="${INKL}"/>
+    <path d="M-4 12q4 3 8 0" stroke="${INKL}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </g>`;
+}
+const WOB = `<defs><filter id="wob" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><filter id="smoke" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="12"/><feGaussianBlur stdDeviation="3.2"/></filter><filter id="smokeB" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/><feGaussianBlur stdDeviation="1.5"/></filter><radialGradient id="core"><stop offset="0" stop-color="#ffe58a" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe58a" stop-opacity=".45"/><stop offset="1" stop-color="#ffe58a" stop-opacity="0"/></radialGradient></defs>`;
+const svg = (inner, label) => `<svg class="art" viewBox="0 0 320 180" role="img" aria-label="${label}">${WOB}${inner}</svg>`;
+const spark = (x, y, r = 6, c = '#f2c94c') => `<path d="M${x} ${y - r}l${r * .3} ${r * .7} ${r * .7} ${r * .3}-${r * .7} ${r * .3}-${r * .3} ${r * .7}-${r * .3}-${r * .7}-${r * .7}-${r * .3} ${r * .7}-${r * .3}z" fill="${c}"/>`;
+const bubble = (x, y, w, h) => `<circle cx="${x - w / 2 + 6}" cy="${y + h / 2 + 10}" r="3" fill="#fff" stroke="#bcd3ea"/><circle cx="${x - w / 2 + 14}" cy="${y + h / 2 + 2}" r="5" fill="#fff" stroke="#bcd3ea"/><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="#fff" stroke="#bcd3ea" stroke-width="1.5"/>`;
+const ART = [
+  () => svg(`${C(160, 80, {eyes: 'dot', form: .35})}${spark(205, 40, 6, '#aebccb')}${spark(112, 56, 4, '#aebccb')}
+    <path d="M220 74c-4-6 4-10 6-4 2-6 10-2 6 4l-6 7z" fill="#d8b9bf"/>`, 'A little wisp of blue smoke waving hello'),
+  () => svg(`<g fill="#cdd9e6"><ellipse cx="150" cy="26" rx="26" ry="13"/><ellipse cx="172" cy="22" rx="20" ry="13"/><ellipse cx="162" cy="32" rx="26" ry="11"/></g>
+    <g stroke="#8fb3dc" stroke-width="2.5" stroke-linecap="round"><path d="M140 48l-3 8M158 50l-3 8M176 48l-3 8M150 64l-2 6M168 64l-2 6"/></g>
+    ${C(160, 102, {eyes: 'tired', form: .28})}`, 'Smiling, but with a small rain cloud overhead'),
+  () => svg(`<rect x="34" y="22" width="78" height="70" rx="8" fill="#2f4569"/><path d="M73 22v70M34 57h78" stroke="#e9f2fb" stroke-width="4"/>
+    <rect x="34" y="22" width="78" height="70" rx="8" fill="none" stroke="#e9f2fb" stroke-width="5"/>
+    <circle cx="56" cy="40" r="9" fill="#fff4c7"/><circle cx="60" cy="37" r="8" fill="#2f4569"/>
+    <circle cx="94" cy="72" r="1.6" fill="#fff"/><circle cx="50" cy="78" r="1.2" fill="#fff"/><circle cx="100" cy="36" r="1.2" fill="#fff"/>
+    <path d="M10 166h300" stroke="#bcd3ea" stroke-width="2"/>
+    ${C(205, 96, {eyes: 'shut', form: .12})}${bubble(262, 46, 46, 24)}<text x="262" y="51" text-anchor="middle" font-size="15" fill="#7f9cc0" font-family="Quicksand" font-weight="700">…</text>`, 'Alone in a room at night, looking down'),
+  () => svg(`<path d="M160 176q-30-40-96-128M160 176q30-40 96-128M160 176v-60" stroke="#c6d3e0" stroke-width="14" fill="none" stroke-linecap="round" opacity=".55"/>
+    ${W(84, 40, {s: .56, dir: -1, shirt: '#a7b4a6', hair: '#3f3b40'})}${W(236, 40, {s: .56, dir: 1, shirt: '#b3a8bf', hair: '#5a4a3e'})}${C(160, 98, {s: .72, eyes: 'dot', form: .22})}`, 'Two faceless friends walking away down different paths, the smoke left in the middle'),
+  () => svg(`<circle cx="250" cy="70" r="40" fill="#cfe3f5" stroke="#7f9cc0" stroke-width="2"/><path d="M250 30v80M210 70h80M250 30q-24 40 0 80M250 30q24 40 0 80" stroke="#7f9cc0" stroke-width="1.5" fill="none"/>
+    <path d="M228 52q10-10 18 0q-4 12-14 10z M258 80q12-6 18 4q-8 10-16 4z" fill="#b7dcb0"/>
+    <path d="M196 28q6-6 12 0q6-6 12 0M176 50q4-4 8 0q4-4 8 0" stroke="#5f7391" stroke-width="2" fill="none" stroke-linecap="round"/>
+    ${C(110, 86, {eyes: 'dot', form: .32})}<text x="58" y="44" font-size="34" font-family="Quicksand" font-weight="700" fill="#7f9cc0">?</text>`, 'Arms up toward the big wide world'),
+  () => svg(`${bubble(222, 48, 112, 62)}<g transform="translate(196 30)"><rect x="0" y="12" width="52" height="28" rx="3" fill="#fff6d6" stroke="#d6b552"/><path d="M-4 14l6-12h48l6 12z" fill="#f4a6b4"/><rect x="20" y="24" width="12" height="16" fill="#d6b552"/></g>
+    <path d="M128 156q24 6 44 0" stroke="#7f8ea6" stroke-width="3" fill="none" stroke-dasharray="4 3"/><circle cx="182" cy="154" r="12" fill="#6e7d96"/>
+    ${C(110, 92, {eyes: 'sad', form: .18})}`, 'Dreaming of a little shop, but held back by a weight'),
+  () => svg(`<circle cx="160" cy="84" r="70" fill="#fff4c7" opacity=".8"/>${spark(64, 40)}${spark(258, 34, 8)}${spark(240, 110, 5)}${spark(84, 120, 4)}
+    <path d="M150 50q-6-10 0-18M164 48q-6-10 0-18M178 50q-6-10 0-18" stroke="#c6d8ec" stroke-width="3" fill="none" stroke-linecap="round"/>
+    ${C(160, 84, {eyes: 'happy', form: .68, core: true})}<path d="M128 146q32 22 64 0z" fill="#3a3f4a"/><path d="M192 146l26-8" stroke="#3a3f4a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="150" cy="146" r="4" fill="#f4a261"/><circle cx="166" cy="148" r="4" fill="#b7dcb0"/><circle cx="176" cy="145" r="3" fill="#e76f51"/>`, 'Cooking Thai food with a warm yellow light'),
+  () => svg(`<path d="M196 146h56l-6 26h-44z" fill="#e7a977"/><path d="M224 146c0-30 0-50 2-70" stroke="#7cb56a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M224 110q-26-4-30-22q22 0 30 22zM225 92q24-6 30-26q-22 2-30 26zM226 78q-12-14-6-30q10 14 6 30z" fill="#9fd08a"/>
+    <circle cx="276" cy="60" r="14" fill="#ffe58a" stroke="#d6b552" stroke-width="2"/><text x="276" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#a07d22" font-family="Quicksand">฿</text>
+    ${spark(196, 40, 5)}${C(110, 88, {eyes: 'happy', form: .8, core: true})}`, 'A little plant growing, with a coin nearby'),
+  () => svg(`<path d="M206 40h70v120h-70z" fill="#fff" stroke="#bcd3ea" stroke-width="2"/><path d="M216 58h50M216 72h44M216 86h50M216 100h38M216 114h50M216 128h44M216 142h30" stroke="#c6d8ec" stroke-width="3" stroke-linecap="round"/>
+        ${C(120, 92, {eyes: 'cry', form: .55, core: true})}<text x="54" y="44" font-size="14" font-family="Quicksand" font-weight="700" fill="#7f9cc0">sorry~</text>`, 'A droopy little wisp of smoke, teary, next to a very long letter')
+];
+const ART_INV = () => svg(`<g transform="translate(212 92)"><path d="M0 14l26-14 26 14-26 14z" fill="#7cb56a"/><path d="M0 14v34l26 14V28z" fill="#8a6a45"/><path d="M52 14v34L26 62V28z" fill="#6f5436"/><path d="M0 14l26 14 26-14v8l-26 14L0 22z" fill="#6aa358"/></g>
+  <g transform="translate(38 60) rotate(-12)"><rect width="58" height="70" rx="4" fill="#fff" stroke="#bcd3ea" stroke-width="2"/><path d="M12 48q8-20 16-6t18-16" stroke="#f2c94c" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="18" cy="20" r="6" fill="#a9c5e8"/></g>
+  <path d="M84 118l18-30" stroke="#f4a261" stroke-width="5" stroke-linecap="round"/>${spark(160, 24, 6)}
+  ${C(160, 84, {eyes: 'happy', form: .92, core: true})}`, 'Holding up a grass block and a drawing');
+
+const st = document.getElementById('stage');
+const dots = document.getElementById('dots');
+const total = S.length + 2;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const glow = v => { document.documentElement.style.setProperty('--g', v); document.body.classList.toggle('lit', v > 0); };
+const setDots = n => { dots.innerHTML = Array.from({length: total}, (_, i) => `<i class="${i === n ? 'on' : ''}"></i>`).join(''); };
+const para = i => `<div class="p"><p class="en">${esc(P[i].en)}</p><p class="th">${esc(P[i].th)}</p>${P[i].note ? `<span class="note">${esc(P[i].note)}</span>` : ''}</div>`;
+const top = () => window.scrollTo({top: 0, behavior: 'smooth'});
+
+function page(n) {
+  if (n >= S.length) return invite();
+  const s = S[n]; glow(s.g); setDots(n);
+  const head = s.pre || s.q;
+  st.innerHTML = `<div class="scene"><button class="back" id="bk" aria-label="Go back">← Back · <small>ย้อนกลับ</small></button>${ART[n]()}${s.paras.map(para).join('')}
+    <div class="q"><h2>${esc(head.en)}</h2><div class="th">${esc(head.th)}</div>
+    <div class="opts">${s.opts.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.en)}<small>${esc(o.th)}</small></button>`).join('')}</div>
+    <div id="rep"></div></div></div>`;
+  st.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    st.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b));
+    const o = s.opts[+b.dataset.i];
+    document.getElementById('rep').innerHTML = `<div class="reply"><div>${esc(o.r.en)}</div><div class="th">${esc(o.r.th)}</div>
+      <button class="next" id="nx">Next page · <small>หน้าถัดไป</small></button></div>`;
+    document.getElementById('nx').onclick = () => { page(n + 1); top(); };
+  });
+  document.getElementById('bk').onclick = () => { n ? page(n - 1) : intro(); top(); };
+}
+
+let pick = null;
+function invite() {
+  glow(1); setDots(S.length); pick = null;
+  st.innerHTML = `<div class="scene center"><div style="text-align:left"><button class="back" id="bk" aria-label="Go back">← Back · <small>ย้อนกลับ</small></button></div>
+    ${ART_INV()}
+    <h2 style="font-size:26px">${esc(INV.en)}</h2><div class="th">${esc(INV.th)}</div>
+    <div class="opts">${RS.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.en)}<small>${esc(o.th)}</small></button>`).join('')}</div>
+    <div id="more"></div></div>`;
+  st.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    st.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b));
+    pick = RS[+b.dataset.i];
+    const m = document.getElementById('more');
+    if (!m.innerHTML) {
+      m.innerHTML = `<div class="reply" style="text-align:left">
+        <label for="msg">Write something back (optional) · <span class="th">เขียนอะไรกลับมาก็ได้นะ</span></label>
+        <textarea id="msg" class="field" maxlength="600" placeholder="…"></textarea>
+        <div class="center"><button class="next" id="send">Send it by bird · <small>ส่งไปกับนก</small></button></div></div>`;
+      try { const d = localStorage.getItem('lz-draft'); if (d) document.getElementById('msg').value = d; } catch (e) {}
+      document.getElementById('msg').oninput = e => { try { localStorage.setItem('lz-draft', e.target.value); } catch (er) {} };
+      document.getElementById('send').onclick = () => fly(document.getElementById('msg').value.trim());
+    }
+  });
+  document.getElementById('bk').onclick = () => { page(S.length - 1); top(); };
+}
+
+function fly(msg) {
+  setDots(S.length + 1); top();
+  st.innerHTML = `<div class="scene flight center">
+    <h2>Your letter is flying to Japan…</h2><div class="th">จดหมายกำลังบินไปญี่ปุ่น…</div>
+    <svg class="map" viewBox="0 0 360 230" role="img" aria-label="A bird carrying a letter flies across a map to Japan">
+      <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3f5"/><stop offset="1" stop-color="#a9c9ea"/></linearGradient>
+      <radialGradient id="sg"><stop offset="0" stop-color="#fff4c7"/><stop offset="1" stop-color="#ffe58a" stop-opacity="0"/></radialGradient></defs>
+      <rect width="360" height="230" fill="url(#sea)"/>
+      <g fill="#e9f2fb" stroke="#bcd3ea" stroke-width="1.5">
+        <path d="M-10 120c30-20 60-30 85-22 20 7 22 30 8 46-18 20-50 30-95 26z"/>
+        <path d="M120 30c30-14 70-10 85 8 12 15 0 30-20 34-28 6-60 0-72-14-6-9-3-21 7-28z"/>
+        <path d="M150 170c20-10 50-8 62 6 8 10-4 24-28 26-24 2-44-6-42-18 0-6 3-11 8-14z"/>
+      </g>
+      <g fill="#fff6d6" stroke="#e7c766" stroke-width="1.5">
+        <path d="M318 64c6-4 12-2 12 4s-6 10-10 8-5-8-2-12z"/>
+        <path d="M309 86c8-6 14-4 15 2s-6 18-14 30-16 20-24 24c-6 3-10-1-7-6 6-9 16-16 22-28 4-8 4-16 8-22z"/>
+        <path d="M272 150c6-3 10 0 8 5s-8 7-11 5-1-8 3-10z"/>
+      </g>
+      <circle cx="300" cy="118" r="30" fill="url(#sg)" id="arr" opacity="0"/>
+      <text x="292" y="190" font-size="12" font-family="Quicksand" font-weight="700" fill="#5f7391">Japan · ญี่ปุ่น</text>
+      <text x="16" y="178" font-size="12" font-family="Quicksand" font-weight="700" fill="#5f7391">you · เธอ</text>
+      <circle cx="40" cy="150" r="5" fill="#f2c94c"/>
+      <path id="route" d="M40 150C110 60 220 40 302 112" fill="none" stroke="#7f9cc0" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+      <g id="bird"><g transform="translate(-16 -14)">
+        <path id="wing" d="M10 12c-6-8-4-14 2-12 4 2 6 8 8 12z" fill="#f7fbff" stroke="#6f8bb0" stroke-width="1.2"/>
+        <ellipse cx="16" cy="16" rx="11" ry="7" fill="#fff" stroke="#6f8bb0" stroke-width="1.2"/>
+        <circle cx="24" cy="13" r="5" fill="#fff" stroke="#6f8bb0" stroke-width="1.2"/>
+        <circle cx="25.5" cy="12" r="1.1" fill="#2d3b52"/><path d="M29 13l5 1-5 2z" fill="#f2c94c"/>
+        <rect x="26" y="17" width="12" height="9" rx="1.5" fill="#fff6d6" stroke="#d6b552" stroke-width="1"/><path d="M26 17.5l6 4.5 6-4.5" stroke="#d6b552" fill="none" stroke-width="1"/>
+      </g></g>
+    </svg>
+    <div id="done"></div></div>`;
+  const route = document.getElementById('route'), bird = document.getElementById('bird'), wing = document.getElementById('wing');
+  const L = route.getTotalLength();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dur = reduce ? 1 : 4200; let t0 = null;
+  const step = ts => {
+    if (t0 === null) t0 = ts;
+    const k = Math.min(1, (ts - t0) / dur), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    const p = route.getPointAtLength(e * L), q = route.getPointAtLength(Math.min(L, e * L + 1));
+    const a = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+    bird.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${a * .4})`);
+    wing.setAttribute('transform', `rotate(${Math.sin(ts / 70) * 18} 16 12)`);
+    if (k < 1) requestAnimationFrame(step); else arrived(msg);
+  };
+  requestAnimationFrame(step);
+}
+
+function arrived(msg) {
+  document.getElementById('arr').setAttribute('opacity', '1');
+  const yes = pick && pick.k === 'yes';
+  const ans = pick ? `${pick.en} · ${pick.th}` : '';
+  const text = `🕊️ Reply from Lizzie\nThe 13th: ${pick ? pick.en : ''}${msg ? `\n\n${msg}` : ''}`;
+  const ig = IG ? `https://ig.me/m/${encodeURIComponent(IG)}` : 'https://www.instagram.com/direct/inbox/';
+  document.getElementById('done').innerHTML = `<div class="reply">
+    <h2 style="margin-top:4px">${yes ? 'Arrived in Japan! See you on the 13th ✨' : 'Arrived in Japan! Thank you for reading ✨'}</h2>
+    <div class="th">${yes ? 'ถึงญี่ปุ่นแล้ว! เจอกันวันที่ 13 นะ' : 'ถึงญี่ปุ่นแล้ว! ขอบคุณที่อ่านจนจบนะ'}</div>
+    <div class="post"><div class="stamp"><svg viewBox="-40 -42 80 115" aria-hidden="true">${WOB}${C(0, 0, {eyes: yes ? 'happy' : 'dot', form: .95, core: true, s: .9})}</svg></div><div class="to">To: Ju · Japan &nbsp;·&nbsp; From: Lizzie</div><b>The 13th: ${esc(ans)}</b>${msg ? `<p>${esc(msg)}</p>` : ''}</div>
+    <p class="tiny">Last step for the bird: copy your reply and drop it in my Instagram DMs (or screenshot this card).<br><span class="th">ขั้นสุดท้าย: กดคัดลอกแล้ววางในแชท IG ของฉัน หรือแคปหน้าจอการ์ดนี้ส่งมาก็ได้นะ</span></p>
+    <div class="row"><button class="next" id="cp" style="margin:0">Copy reply · <small>คัดลอก</small></button>
+    <a class="ghost" href="${esc(ig)}" target="_blank" rel="noopener">Open Instagram</a></div>
+    <div class="row"><button class="ghost" id="again">Change my answer · <span class="th" style="margin-left:4px">แก้คำตอบ</span></button></div></div>`;
+  document.getElementById('cp').onclick = async e => {
+    try { await navigator.clipboard.writeText(text); e.currentTarget.innerHTML = 'Copied! · <small>คัดลอกแล้ว</small>'; }
+    catch (er) { e.currentTarget.innerHTML = 'Please screenshot instead · <small>แคปหน้าจอแทนนะ</small>'; }
+  };
+  document.getElementById('again').onclick = () => { invite(); top(); };
+}
+
+const DOOR_IN = `<svg viewBox="0 0 120 170" aria-hidden="true"><rect x="10" y="10" width="100" height="158" rx="4" fill="#7f95ad"/><rect x="18" y="18" width="84" height="150" rx="2" fill="#b8c8da"/>
+  <rect x="28" y="30" width="64" height="50" rx="3" fill="none" stroke="#9fb2c6" stroke-width="3"/><rect x="28" y="92" width="64" height="62" rx="3" fill="none" stroke="#9fb2c6" stroke-width="3"/>
+  <circle cx="88" cy="96" r="5" fill="#dde4ec" stroke="#8ea3bb" stroke-width="1.5"/><rect x="6" y="164" width="108" height="6" rx="2" fill="#9fb2c6"/></svg>`;
+const DOOR_OUT = `<svg viewBox="0 0 120 170" aria-hidden="true"><path d="M8 168V64a52 52 0 0 1 104 0v104z" fill="#b8c4d4"/><path d="M20 168V66a40 40 0 0 1 80 0v102z" fill="#1d232c"/>
+  <path d="M20 168V66a40 40 0 0 1 80 0v102z" fill="url(#dk)"/><defs><radialGradient id="dk" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#3a4452" stop-opacity=".9"/><stop offset="1" stop-color="#0f1318" stop-opacity="0"/></radialGradient></defs>
+  <rect x="34" y="0" width="52" height="18" rx="4" fill="#7cb56a"/><text x="60" y="13" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Quicksand">EXIT</text></svg>`;
+function intro() {
+  glow(0); setDots(-1);
+  st.innerHTML = `<div class="scene center">
+    <h1>A letter for Lizzie</h1><p class="th" style="margin:0">จดหมายถึงลิซซี่</p>
+    <p style="margin:18px 0 0;font-weight:600">It might be a little embarrassing… but do you really want to step inside the not-so-perfect me?</p>
+    <p class="th" style="margin:4px 0 0">มันอาจจะน่าอายนิดนึง… แต่เธออยากเข้ามาดูข้างในที่ไม่สมบูรณ์แบบของฉันจริงๆ หรอ?</p>
+    <div class="doors">
+      <button class="door" id="in">${DOOR_IN}<b>Come in</b><small>เข้ามาเลย</small></button>
+      <button class="door" id="out">${DOOR_OUT}<b>Exit</b><small>ทางออก</small></button>
+    </div>
+    <p class="tiny">It's a long letter, so I made it a small game. Pick an answer to turn each page.<br><span class="th">จดหมายยาวนิดนึง เลยทำเป็นเกมเล็กๆ เลือกคำตอบเพื่อเปิดหน้าถัดไปนะ</span></p></div>`;
+  document.getElementById('in').onclick = () => { page(0); top(); };
+  document.getElementById('out').onclick = () => {
+    st.innerHTML = `<div class="scene center">${svg(C(160, 84, {eyes: 'dot', form: .3}) + spark(206, 40, 5, '#aebccb'), 'Waving goodbye')}
+      <h2>That's okay. Thank you for stopping by.</h2><div class="th">ไม่เป็นไรนะ ขอบคุณที่แวะมา</div>
+      <p class="tiny">The door will stay right here whenever you want.<br><span class="th">ประตูจะรออยู่ตรงนี้เสมอ เมื่อไหร่ก็ได้</span></p>
+      <button class="next" id="back">Actually… let me in · <small>จริงๆ ขอเข้าไปหน่อย</small></button></div>`;
+    document.getElementById('back').onclick = intro;
+  };
+}
+intro();
+}
+</script>
+</body>
+</html>
