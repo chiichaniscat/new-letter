@@ -127,8 +127,8 @@ sky.innerHTML = Array.from({length: 46}, (_, i) => {
   return `<i class="${b ? 'b' : ''}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;animation-delay:${(i % 9) * -.37}s"></i>`;
 }).join('');
 
-async function typeInto(el, text, speed) {
-  if (reduce) { el.textContent = text; return; }
+async function typeInto(el, text) {
+  el.textContent = text; return;
   el.classList.add('caret');
   for (let i = 1; i <= text.length; i++) { el.textContent = text.slice(0, i); await sleep(speed); }
   el.classList.remove('caret');
@@ -143,7 +143,6 @@ async function letter() {
     lt.appendChild(p);
     await typeInto(p.querySelector('.en'), l.en, 22);
     p.querySelector('.th').textContent = l.th;
-    await sleep(250);
   }
   const sig = document.createElement('p'); sig.className = 'ln sig'; lt.appendChild(sig);
   await typeInto(sig, '- Ju', 80);
