@@ -53,8 +53,14 @@ h1{font-weight:600;font-size:clamp(28px,7vw,40px);line-height:1.1;margin:0 0 6px
 <style>
 .ln{margin:0}.ln .th{margin:0 0 12px}
 .ln.sig{margin-top:6px;padding-left:2em}
+.slot:disabled{animation:none;cursor:default}
+.get{text-align:center;margin-top:16px;padding:16px;background:#16205a;box-shadow:0 0 0 3px #0b1240,0 0 0 6px var(--sun);animation:in .5s steps(5) both}
+.pop{position:relative;display:inline-block;animation:popup .9s steps(9) both}
+@keyframes popup{0%{transform:translateY(-60px) scale(.6);opacity:0}50%{transform:translateY(-18px) scale(1.15);opacity:1}100%{transform:none}}
+.sp{position:absolute;width:6px;height:6px;background:#fff4c7;box-shadow:0 0 6px var(--sun);animation:tw .8s steps(2) infinite}
+.s1{left:-12px;top:4px}.s2{right:-12px;top:10px;animation-delay:-.3s}.s3{left:20px;bottom:-10px;animation-delay:-.5s}.s4{right:24px;top:-12px;animation-delay:-.2s}
 .caret::after{content:"▌";animation:tw 1s steps(2) infinite;color:var(--edge2)}
-.slot{width:104px;height:64px;margin:18px auto 0;background:#16205a;box-shadow:0 0 0 3px #0b1240,0 0 0 6px var(--edge);display:grid;place-items:center}
+.slot{width:104px;height:64px;margin:18px auto 0;padding:0;border:0;cursor:pointer;background:#16205a;animation:bob 1.6s steps(4) infinite;box-shadow:0 0 0 3px #0b1240,0 0 0 6px var(--edge);display:grid;place-items:center}
 </style>
 
 <style>
@@ -106,7 +112,7 @@ const IG = 'mikanbakka';
 const L = [
   {en: 'Hola, mami,', th: 'โอล่า มามี่'},
   {en: 'Tomorrow, if my math is right, should be the 17th, around 2 AM your time. (Or we can make it earlier if you like!)', th: 'วันพรุ่งนี้ ถ้าจูคำนวณไม่ผิด น่าจะเป็นวันที่ 17 ช่วงตีสองของลิซซี่ (หรือถ้าอยากเลื่อนให้เร็วขึ้นก็ได้นะ!)'},
-  {en: "If you're free, want to play Minecraft together? Or we could draw. What would you like to do?", th: 'ถ้าลิซซี่ว่างๆ เล่นมายคราฟต์ด้วยกันมั้ย หรือจะวาดรูปก็ได้ ลิซซี่อยากทำอะไรล่ะ?'},
+  {en: "If you're free, want to play Minecraft together? Or we could paint. What would you like to do?", th: 'ถ้าลิซซี่ว่างๆ เล่นมายคราฟต์ด้วยกันมั้ย หรือจะวาดรูปก็ได้ ลิซซี่อยากทำอะไรล่ะ?'},
   {en: "And if you're busy, that's totally okay. I understand ^^", th: 'ถ้าไม่ว่างก็ไม่เป็นไรเลยนะ จูเข้าใจ ^^'}
 ];
 const st = document.getElementById('stage');
@@ -145,15 +151,24 @@ async function letter() {
   ps.innerHTML = '<p class="en" style="margin:0"></p><p class="th"></p>'; lt.appendChild(ps);
   await typeInto(ps.querySelector('.en'), "ps. I borrowed this letter's look from Stardew Valley! It's a letter from the wizard~", 20);
   ps.querySelector('.th').textContent = 'ps. จดหมายนี้จูได้เรฟมาจากเกมสตาร์ดิวน่ะ! เป็นจดหมายจากพ่อมด~';
-  lt.insertAdjacentHTML('beforeend', `<div class="slot" role="img" aria-label="An invitation ticket"><svg width="88" height="50" viewBox="0 0 44 25" shape-rendering="crispEdges"><path d="M2 2h40v6h-1v1h-1v7h1v1h1v6H2v-6h1v-1h1V9H3V8H2z" fill="#ffe58a"/><path d="M2 2h40v1H2zM2 22h40v1H2z" fill="#d9ab2f"/><path d="M31 4h1v2h-1zM31 8h1v2h-1zM31 12h1v2h-1zM31 16h1v2h-1zM31 20h1v1h-1z" fill="#b8902a"/><path d="M36 9h1v2h2v1h-1v2h-1v-1h-1v1h-1v-2h-1v-1h2z" fill="#e06a6a"/><path d="M7 8h20v1H7zM7 11h16v1H7zM7 14h18v1H7z" fill="#b8902a"/><path d="M7 17h8v2H7z" fill="#e06a6a"/></svg></div>`);
-  await sleep(400);
+  lt.insertAdjacentHTML('beforeend', `<button class="slot" id="slot" aria-label="Tap the ticket"><svg width="88" height="50" viewBox="0 0 44 25" shape-rendering="crispEdges"><path d="M2 2h40v6h-1v1h-1v7h1v1h1v6H2v-6h1v-1h1V9H3V8H2z" fill="#ffe58a"/><path d="M2 2h40v1H2zM2 22h40v1H2z" fill="#d9ab2f"/><path d="M31 4h1v2h-1zM31 8h1v2h-1zM31 12h1v2h-1zM31 16h1v2h-1zM31 20h1v1h-1z" fill="#b8902a"/><path d="M36 9h1v2h2v1h-1v2h-1v-1h-1v1h-1v-2h-1v-1h2z" fill="#e06a6a"/><path d="M7 8h20v1H7zM7 11h16v1H7zM7 14h18v1H7z" fill="#b8902a"/><path d="M7 17h8v2H7z" fill="#e06a6a"/></svg></button><p class="tiny center" id="hint" style="margin:8px 0 0">Tap the ticket · <span class="th">แตะที่ตั๋วสิ</span></p>`);
+  await new Promise(res => { document.getElementById('slot').onclick = res; });
+  const slot = document.getElementById('slot');
+  slot.disabled = true; slot.innerHTML = ''; document.getElementById('hint').remove();
+  lt.insertAdjacentHTML('beforeend', `<div class="get" id="get" role="status">
+    <div class="pop"><svg width="132" height="75" viewBox="0 0 44 25" shape-rendering="crispEdges"><path d="M2 2h40v6h-1v1h-1v7h1v1h1v6H2v-6h1v-1h1V9H3V8H2z" fill="#ffe58a"/><path d="M2 2h40v1H2zM2 22h40v1H2z" fill="#d9ab2f"/><path d="M31 4h1v2h-1zM31 8h1v2h-1zM31 12h1v2h-1zM31 16h1v2h-1zM31 20h1v1h-1z" fill="#b8902a"/><path d="M36 9h1v2h2v1h-1v2h-1v-1h-1v1h-1v-2h-1v-1h2z" fill="#e06a6a"/><path d="M7 8h20v1H7zM7 11h16v1H7zM7 14h18v1H7z" fill="#b8902a"/><path d="M7 17h8v2H7z" fill="#e06a6a"/></svg><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><i class="sp s4"></i></div>
+    <p style="margin:12px 0 0;font-size:20px;color:#fff">You received a <b style="color:var(--sun)">Mystery Ticket</b>!</p>
+    <p style="margin:2px 0 0">(Don't worry, it's nothing suspicious!)</p>
+    <p class="th" style="margin:6px 0 0">ลิซซี่ได้รับ “ตั๋วปริศนา” แต่ไม่ใช่ของน่าสงสัยนะ!</p>
+  </div>`);
+  await sleep(1300);
   reply(lt);
 }
 
 const TOPIC = 'ju-lizzie-892097e873';
 const DO = [
   {k: 'game', en: 'Play a game', th: 'เล่นเกม'},
-  {k: 'draw', en: 'Draw together', th: 'วาดรูปด้วยกัน'},
+  {k: 'paint', en: 'Paint together', th: 'วาดรูปด้วยกัน'},
   {k: 'other', en: 'Something else', th: 'อย่างอื่น'}
 ];
 function reply(lt) {
@@ -173,7 +188,7 @@ function reply(lt) {
       <div class="opts" style="margin-top:16px"><button class="opt sel" disabled>Next time, then!<small>ไว้โอกาสหน้านะ!</small></button></div>
     </div>
     <div id="mq" class="hide">
-      <label for="msg" style="display:block;margin-top:20px">Anything else? (optional) · <span class="th">อยากบอกอะไรจูเพิ่มมั้ย</span></label>
+      <label for="msg" style="display:block;margin-top:20px">Anything else? · <span class="th">มีอะไรอยากบอกเพิ่มมั้ย</span></label>
       <textarea id="msg" class="field" maxlength="500"></textarea>
       <div class="center"><button class="btn" id="send">Send my reply · <small>ส่งคำตอบ</small></button></div>
     </div>
