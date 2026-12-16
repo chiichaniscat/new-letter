@@ -54,7 +54,7 @@ h1{font-weight:600;font-size:clamp(28px,7vw,40px);line-height:1.1;margin:0 0 6px
 .ln{margin:0}.ln .th{margin:0 0 12px}
 .ln.sig{margin-top:6px;padding-left:2em}
 .caret::after{content:"▌";animation:tw 1s steps(2) infinite;color:var(--edge2)}
-.slot{width:56px;height:56px;margin:18px auto 0;background:#16205a;box-shadow:0 0 0 3px #0b1240,0 0 0 6px var(--edge);display:grid;place-items:center}
+.slot{width:104px;height:64px;margin:18px auto 0;background:#16205a;box-shadow:0 0 0 3px #0b1240,0 0 0 6px var(--edge);display:grid;place-items:center}
 </style>
 
 <style>
@@ -80,13 +80,12 @@ textarea.field{min-height:96px;resize:vertical}
     <div id="stage" aria-live="polite">
       <div class="scene center">
         <h1>You've got mail!</h1>
-        <div class="th">มีจดหมายมาถึงเธอ!</div>
+        <div class="th">มีจดหมายมาถึงลิซซี่!</div>
         <svg class="env" viewBox="0 0 30 22" shape-rendering="crispEdges" aria-hidden="true">
           <path d="M1 3h28v18H1z" fill="#fff6d6"/><path d="M1 3h28v1H1zM1 20h28v1H1zM1 3h1v18H1zM28 3h1v18h-1z" fill="#0b1240"/>
           <path d="M2 4h2v1h2v1h2v1h2v1h2v1h2v1h2v-1h2V8h2V7h2V6h2V5h2V4h2v1h-1v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v-1h-2V9H9V8H7V7H5V6H3V5H2z" fill="#d6b552"/>
           <path d="M13 11h4v3h-4z" fill="#e06a6a"/><path d="M14 12h2v1h-2z" fill="#ffb0b0"/>
         </svg>
-        <p class="tiny" style="margin:0">From: Ju · Japan</p>
         <button class="btn" id="open">Open the letter · <small>เปิดจดหมาย</small></button>
       </div>
     </div>
@@ -106,19 +105,9 @@ textarea.field{min-height:96px;resize:vertical}
 const IG = 'mikanbakka';
 const L = [
   {en: 'Hola, mami,', th: 'โอล่า มามี่'},
-  {en: 'Tomorrow, if my math is right, should be the 17th, around 2 AM your time. (Or we can make it earlier if you like!)', th: 'วันพรุ่งนี้ ถ้าฉันคำนวณไม่ผิด น่าจะเป็นวันที่ 17 ช่วงตีสองของเธอ (หรือถ้าอยากเลื่อนให้เร็วขึ้นก็ได้นะ!)'},
-  {en: "If you're free, want to play Minecraft together? Or we could draw. What would you like to do?", th: 'ถ้าเธอว่างๆ เล่นมายคราฟต์ด้วยกันมั้ย หรือจะวาดรูปก็ได้ เธออยากทำอะไรล่ะ?'},
-  {en: "And if you're busy, that's totally okay. I understand ^^", th: 'ถ้าไม่ว่างก็ไม่เป็นไรเลยนะ ฉันเข้าใจ ^^'}
-];
-const ACT = [
-  {k: 'mc', en: 'Minecraft', th: 'เล่นมายคราฟต์'},
-  {k: 'draw', en: "Let's draw", th: 'วาดรูปกัน'},
-  {k: 'both', en: 'Both!', th: 'ทั้งสองอย่าง'},
-  {k: 'no', en: "Can't this time", th: 'รอบนี้ไม่ว่าง'}
-];
-const TIME = [
-  {k: 'ok', en: '2 AM works', th: 'ตีสองได้เลย'},
-  {k: 'early', en: 'Earlier, please', th: 'ขอเร็วกว่านี้'}
+  {en: 'Tomorrow, if my math is right, should be the 17th, around 2 AM your time. (Or we can make it earlier if you like!)', th: 'วันพรุ่งนี้ ถ้าจูคำนวณไม่ผิด น่าจะเป็นวันที่ 17 ช่วงตีสองของลิซซี่ (หรือถ้าอยากเลื่อนให้เร็วขึ้นก็ได้นะ!)'},
+  {en: "If you're free, want to play Minecraft together? Or we could draw. What would you like to do?", th: 'ถ้าลิซซี่ว่างๆ เล่นมายคราฟต์ด้วยกันมั้ย หรือจะวาดรูปก็ได้ ลิซซี่อยากทำอะไรล่ะ?'},
+  {en: "And if you're busy, that's totally okay. I understand ^^", th: 'ถ้าไม่ว่างก็ไม่เป็นไรเลยนะ จูเข้าใจ ^^'}
 ];
 const st = document.getElementById('stage');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -152,60 +141,77 @@ async function letter() {
   }
   const sig = document.createElement('p'); sig.className = 'ln sig'; lt.appendChild(sig);
   await typeInto(sig, '- Ju', 80);
-  lt.insertAdjacentHTML('beforeend', `<div class="slot" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="M2 3h3v1h2V3h3v1h1v3h-1v1H9v1H8v1H7v1H5v-1H4V9H3V8H2V7H1V4h1z" fill="#ffe58a"/><path d="M3 4h1v1H3z" fill="#fff6d6"/></svg></div>`);
+  const ps = document.createElement('div'); ps.className = 'ln'; ps.style.marginTop = '14px';
+  ps.innerHTML = '<p class="en" style="margin:0"></p><p class="th"></p>'; lt.appendChild(ps);
+  await typeInto(ps.querySelector('.en'), "ps. I borrowed this letter's look from Stardew Valley! It's a letter from the wizard~", 20);
+  ps.querySelector('.th').textContent = 'ps. จดหมายนี้จูได้เรฟมาจากเกมสตาร์ดิวน่ะ! เป็นจดหมายจากพ่อมด~';
+  lt.insertAdjacentHTML('beforeend', `<div class="slot" role="img" aria-label="An invitation ticket"><svg width="88" height="50" viewBox="0 0 44 25" shape-rendering="crispEdges"><path d="M2 2h40v6h-1v1h-1v7h1v1h1v6H2v-6h1v-1h1V9H3V8H2z" fill="#ffe58a"/><path d="M2 2h40v1H2zM2 22h40v1H2z" fill="#d9ab2f"/><path d="M31 4h1v2h-1zM31 8h1v2h-1zM31 12h1v2h-1zM31 16h1v2h-1zM31 20h1v1h-1z" fill="#b8902a"/><path d="M36 9h1v2h2v1h-1v2h-1v-1h-1v1h-1v-2h-1v-1h2z" fill="#e06a6a"/><path d="M7 8h20v1H7zM7 11h16v1H7zM7 14h18v1H7z" fill="#b8902a"/><path d="M7 17h8v2H7z" fill="#e06a6a"/></svg></div>`);
   await sleep(400);
   reply(lt);
 }
 
+const TOPIC = 'ju-lizzie-892097e873';
+const DO = [
+  {k: 'game', en: 'Play a game', th: 'เล่นเกม'},
+  {k: 'draw', en: 'Draw together', th: 'วาดรูปด้วยกัน'},
+  {k: 'other', en: 'Something else', th: 'อย่างอื่น'}
+];
 function reply(lt) {
-  const state = {act: null, time: null};
+  const s = {ans: null, act: null, time: null};
   lt.insertAdjacentHTML('beforeend', `<div class="q scene">
-    <h2>What do you want to do?</h2><div class="th">อยากทำอะไรดี?</div>
-    <div class="opts" id="oa">${ACT.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.en)}<small>${esc(o.th)}</small></button>`).join('')}</div>
-    <div id="tq" class="hide">
+    <h2>Will you come?</h2><div class="th">ลิซซี่จะมามั้ย?</div>
+    <div class="opts" id="o1"><button class="opt" data-k="yes">Accept the invitation<small>ตอบรับคำเชิญ</small></button><button class="opt" data-k="no">Decline the invitation<small>ปฏิเสธคำเชิญ</small></button></div>
+    <div id="yesB" class="hide">
+      <h2 style="margin-top:20px">What shall we do?</h2><div class="th">อยากทำอะไรดี?</div>
+      <div class="opts" id="o2">${DO.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.en)}<small>${esc(o.th)}</small></button>`).join('')}</div>
+      <input id="otherIn" class="field hide" maxlength="80" placeholder="What would you like to do? · อยากทำอะไร?">
       <h2 style="margin-top:20px">Is 2 AM okay for you?</h2><div class="th">ตีสองโอเคมั้ย?</div>
-      <div class="opts" id="ot">${TIME.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.en)}<small>${esc(o.th)}</small></button>`).join('')}</div>
+      <div class="opts" id="o3"><button class="opt" data-k="ok">2 AM works<small>ตีสองได้เลย</small></button><button class="opt" data-k="early">Earlier, please<small>ขอเร็วกว่านี้</small></button></div>
       <input id="tm" class="field hide" maxlength="60" placeholder="What time works for you? · กี่โมงดี?">
     </div>
+    <div id="noB" class="hide">
+      <div class="opts" style="margin-top:16px"><button class="opt sel" disabled>Next time, then!<small>ไว้โอกาสหน้านะ!</small></button></div>
+    </div>
     <div id="mq" class="hide">
-      <label for="msg" style="display:block;margin-top:20px">Anything else? (optional) · <span class="th">อยากบอกอะไรเพิ่มมั้ย</span></label>
+      <label for="msg" style="display:block;margin-top:20px">Anything else? (optional) · <span class="th">อยากบอกอะไรจูเพิ่มมั้ย</span></label>
       <textarea id="msg" class="field" maxlength="500"></textarea>
-      <div class="center"><button class="btn" id="done">Write my reply · <small>เขียนคำตอบ</small></button></div>
+      <div class="center"><button class="btn" id="send">Send my reply · <small>ส่งคำตอบ</small></button></div>
     </div>
     <div id="out"></div>
   </div>`);
-  const sel = (box, i) => box.querySelectorAll('.opt').forEach(b => b.classList.toggle('sel', +b.dataset.i === i));
-  const tq = document.getElementById('tq'), mq = document.getElementById('mq'), tm = document.getElementById('tm');
-  document.getElementById('oa').onclick = e => {
-    const b = e.target.closest('.opt'); if (!b) return;
-    state.act = ACT[+b.dataset.i]; sel(e.currentTarget, +b.dataset.i);
-    const no = state.act.k === 'no';
-    tq.classList.toggle('hide', no); mq.classList.toggle('hide', !no && !state.time);
-    if (no) mq.classList.remove('hide');
-  };
-  document.getElementById('ot').onclick = e => {
-    const b = e.target.closest('.opt'); if (!b) return;
-    state.time = TIME[+b.dataset.i]; sel(e.currentTarget, +b.dataset.i);
-    tm.classList.toggle('hide', state.time.k !== 'early'); if (state.time.k === 'early') tm.focus();
-    mq.classList.remove('hide');
-  };
-  document.getElementById('done').onclick = () => {
-    if (!state.act) return;
-    const msg = document.getElementById('msg').value.trim();
-    const no = state.act.k === 'no';
-    let txt = `💌 Reply to Ju\n${state.act.en} (${state.act.th})`;
-    if (!no && state.time) txt += state.time.k === 'early' ? `\nTime: earlier${tm.value.trim() ? ' – ' + tm.value.trim() : ''}` : '\nTime: 2 AM works';
-    if (msg) txt += `\n\n${msg}`;
-    const ig = `https://ig.me/m/${IG}`;
-    document.getElementById('out').innerHTML = `<div class="card">${esc(txt)}</div>
-      <p class="tiny">Copy this and send it to me on Instagram, or take a screenshot.<br><span class="th">กดคัดลอกแล้วส่งมาใน IG หรือแคปหน้าจอส่งมาก็ได้นะ</span></p>
-      <div class="row"><button class="btn" id="cp" style="margin:0">Copy reply · <small>คัดลอก</small></button><a class="ghost" href="${ig}" target="_blank" rel="noopener">Open Instagram</a></div>`;
-    document.getElementById('cp').onclick = async e => {
-      const btn = e.currentTarget;
-      try { await navigator.clipboard.writeText(txt); btn.innerHTML = 'Copied! · <small>คัดลอกแล้ว</small>'; }
-      catch (er) { btn.innerHTML = 'Please screenshot instead · <small>แคปหน้าจอแทนนะ</small>'; }
-    };
-    document.getElementById('out').scrollIntoView({behavior: 'smooth', block: 'center'});
+  const $ = id => document.getElementById(id);
+  const pickIn = (box, b) => box.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === b));
+  const ready = () => s.ans === 'no' || (s.act && s.time);
+  const upd = () => $('mq').classList.toggle('hide', !ready());
+  $('o1').onclick = e => { const b = e.target.closest('.opt'); if (!b) return; s.ans = b.dataset.k; pickIn(e.currentTarget, b);
+    $('yesB').classList.toggle('hide', s.ans !== 'yes'); $('noB').classList.toggle('hide', s.ans !== 'no'); upd(); };
+  $('o2').onclick = e => { const b = e.target.closest('.opt'); if (!b) return; s.act = DO[+b.dataset.i]; pickIn(e.currentTarget, b);
+    $('otherIn').classList.toggle('hide', s.act.k !== 'other'); if (s.act.k === 'other') $('otherIn').focus(); upd(); };
+  $('o3').onclick = e => { const b = e.target.closest('.opt'); if (!b) return; s.time = b.dataset.k; pickIn(e.currentTarget, b);
+    $('tm').classList.toggle('hide', s.time !== 'early'); if (s.time === 'early') $('tm').focus(); upd(); };
+  $('send').onclick = async e => {
+    const btn = e.currentTarget, msg = $('msg').value.trim();
+    let txt;
+    if (s.ans === 'no') txt = 'Declined: next time, then! (ไว้โอกาสหน้านะ!)';
+    else {
+      const what = s.act.k === 'other' ? `Something else${$('otherIn').value.trim() ? ': ' + $('otherIn').value.trim() : ''}` : s.act.en;
+      const when = s.time === 'early' ? `Earlier${$('tm').value.trim() ? ': ' + $('tm').value.trim() : ''}` : '2 AM works';
+      txt = `Accepted!\nDo: ${what}\nTime: ${when}`;
+    }
+    if (msg) txt += `\n\nMessage: ${msg}`;
+    btn.disabled = true; btn.innerHTML = 'Sending… · <small>กำลังส่ง…</small>';
+    let ok = false;
+    try {
+      const r = await fetch(`https://ntfy.sh/${TOPIC}`, {method: 'POST', body: txt, headers: {Title: s.ans === 'no' ? 'Lizzie replied: next time' : 'Lizzie accepted your invitation!', Tags: s.ans === 'no' ? 'cloud' : 'envelope,sparkles'}});
+      ok = r.ok;
+    } catch (er) {}
+    $('mq').classList.add('hide'); $('o1').style.pointerEvents = 'none';
+    $('out').innerHTML = ok
+      ? `<div class="card">${s.ans === 'no' ? 'Sent! Next time, then ^^' : 'Sent! See you on the 17th ✨'}\n<span style="font-family:Mali,sans-serif">${s.ans === 'no' ? 'ส่งถึงจูแล้ว! ไว้โอกาสหน้านะ' : 'ส่งถึงจูแล้ว! เจอกันวันที่ 17 นะ'}</span></div>`
+      : `<div class="card">${esc(txt)}</div><p class="tiny">The reply couldn't be sent from here. Please copy it and send it to Ju on Instagram.<br><span class="th">ส่งจากตรงนี้ไม่สำเร็จ กดคัดลอกแล้วส่งให้จูใน IG นะ</span></p>
+         <div class="row"><button class="btn" id="cp" style="margin:0">Copy reply · <small>คัดลอก</small></button><a class="ghost" href="https://ig.me/m/${IG}" target="_blank" rel="noopener">Open Instagram</a></div>`;
+    if (!ok) $('cp').onclick = async ev => { try { await navigator.clipboard.writeText(txt); ev.currentTarget.innerHTML = 'Copied! · <small>คัดลอกแล้ว</small>'; } catch (er) { ev.currentTarget.textContent = 'Please take a screenshot'; } };
+    $('out').scrollIntoView({behavior: 'smooth', block: 'center'});
   };
 }
 

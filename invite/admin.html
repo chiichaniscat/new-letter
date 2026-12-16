@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Replies</title>
+<meta name="claude:search" content="A small private inbox page that lists replies to a pixel invitation letter, newest first, with the time each arrived in Japan time. Night-blue pixel style with a refresh button.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Mali:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet private mailbox
+   IDEA: the night mailbag where replies land
+   PICTURE: stacked reply cards on navy
+   COLOUR/TYPE: navy, ice-blue, butter yellow; Pixelify Sans + Mali
+   LAYOUT: one narrow column */
+:root{color-scheme:dark;--sky:#0e1540;--txt:#cfeaff;--th:#8fb8e8;--sun:#ffe58a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--sky);color:var(--txt);font:17px/1.55 "Pixelify Sans",Mali,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:30px;margin:0 0 4px;color:#e6f5ff}
+.th{font-family:Mali,sans-serif;color:var(--th);font-size:15px}
+button{font:inherit;min-height:46px;padding:8px 18px;border:0;background:var(--sun);color:#2a2410;font-weight:600;cursor:pointer;box-shadow:inset -4px -4px 0 #d9ab2f,0 0 0 3px #0b1240}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.card{background:#1f2c72;padding:14px 16px;margin-top:14px;box-shadow:0 0 0 3px #0b1240,0 0 0 5px #5aa0e6}
+.card.yes{box-shadow:0 0 0 3px #0b1240,0 0 0 5px var(--sun)}
+.card b{display:block;color:#fff;font-size:18px}
+.card time{font-size:13px;color:var(--th)}
+.card pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.5 "Pixelify Sans",Mali,sans-serif}
+.empty{margin-top:18px;color:var(--th)}
+.note{font-size:14px;color:var(--th);margin-top:24px;border-top:2px dashed #3b4fa8;padding-top:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Replies from Lizzie</h1>
+  <div class="th">คำตอบจากลิซซี่</div>
+  <p style="margin:14px 0 0"><button id="rf">Refresh · รีเฟรช</button></p>
+  <div id="list"><p class="empty">Checking the mailbag… · กำลังเช็คกล่องจดหมาย…</p></div>
+  <p class="note">Replies stay on the server for about 12 hours. This page also keeps every reply it has seen on this phone, so open it now and then. For instant alerts, install the free ntfy app and subscribe to <b id="tp"></b>.<br>
+  <span class="th">คำตอบจะอยู่บนเซิร์ฟเวอร์ประมาณ 12 ชั่วโมง หน้านี้จะจำทุกคำตอบที่เคยเห็นไว้ในเครื่องนี้ด้วย ถ้าอยากได้แจ้งเตือนทันที ให้โหลดแอป ntfy แล้วกดติดตามชื่อช่องด้านบน</span></p>
+</main>
+<script>
+{
+const TOPIC = 'ju-lizzie-892097e873', KEY = 'ju-invite-replies';
+document.getElementById('tp').textContent = TOPIC;
+const list = document.getElementById('list');
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
+const save = m => { try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) {} };
+const fmt = t => new Date(t * 1000).toLocaleString('th-TH', {timeZone: 'Asia/Tokyo', dateStyle: 'medium', timeStyle: 'short'});
+function render(m, note) {
+  const items = Object.values(m).sort((a, b) => b.time - a.time);
+  list.replaceChildren();
+  if (!items.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = note || 'No replies yet. · ยังไม่มีคำตอบ'; list.append(p); return; }
+  for (const it of items) {
+    const c = document.createElement('div'); c.className = 'card' + (/accepted/i.test(it.title || '') ? ' yes' : '');
+    const b = document.createElement('b'); b.textContent = it.title || 'Reply';
+    const tm = document.createElement('time'); tm.textContent = fmt(it.time) + ' (Japan time)';
+    const pre = document.createElement('pre'); pre.textContent = it.message || '';
+    c.append(b, tm, pre); list.append(c);
+  }
+  if (note) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = note; list.append(p); }
+}
+async function refresh() {
+  const m = load();
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 10000);
+  try {
+    const r = await fetch(`https://ntfy.sh/${TOPIC}/json?poll=1&since=all`, {signal: ctrl.signal});
+    const text = await r.text();
+    for (const line of text.split('\n')) {
+      if (!line.trim()) continue;
+      try { const j = JSON.parse(line); if (j.event === 'message') m[j.id] = {time: j.time, title: j.title, message: j.message}; } catch (e) {}
+    }
+    save(m); render(m);
+  } catch (e) { render(m, "Couldn't reach the server. Showing saved replies. · เชื่อมต่อไม่ได้ แสดงคำตอบที่บันทึกไว้"); }
+  clearTimeout(t);
+}
+document.getElementById('rf').onclick = refresh;
+refresh();
+}
+</script>
+</body>
+</html>
