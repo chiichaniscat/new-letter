@@ -180,7 +180,7 @@ function reply(lt) {
       <div class="opts" id="o2">${DO.map((o, i) => `<button class="opt" data-i="${i}">${esc(o.en)}<small>${esc(o.th)}</small></button>`).join('')}</div>
       <input id="otherIn" class="field hide" maxlength="80" placeholder="What would you like to do? · อยากทำอะไร?">
       <h2 style="margin-top:20px">Is 2 AM okay for you?</h2><div class="th">ตีสองโอเคมั้ย?</div>
-      <div class="opts" id="o3"><button class="opt" data-k="ok">2 AM works<small>ตีสองได้เลย</small></button><button class="opt" data-k="early">Earlier, please<small>ขอเร็วกว่านี้</small></button></div>
+      <div class="opts" id="o3"><button class="opt" data-k="ok">2 AM works<small>ตีสองได้เลย</small></button><button class="opt" data-k="early">Earlier or later, please<small>ขอเร็วหรือช้ากว่านี้</small></button></div>
       <input id="tm" class="field hide" maxlength="60" placeholder="What time works for you? · กี่โมงดี?">
     </div>
     <div id="noB" class="hide">
@@ -209,7 +209,7 @@ function reply(lt) {
     if (s.ans === 'no') txt = 'Declined: next time, then! (ไว้โอกาสหน้านะ!)';
     else {
       const what = s.act.k === 'other' ? `Something else${$('otherIn').value.trim() ? ': ' + $('otherIn').value.trim() : ''}` : s.act.en;
-      const when = s.time === 'early' ? `Earlier${$('tm').value.trim() ? ': ' + $('tm').value.trim() : ''}` : '2 AM works';
+      const when = s.time === 'early' ? `Different time${$('tm').value.trim() ? ': ' + $('tm').value.trim() : ''}` : '2 AM works';
       txt = `Accepted!\nDo: ${what}\nTime: ${when}`;
     }
     if (msg) txt += `\n\nMessage: ${msg}`;
