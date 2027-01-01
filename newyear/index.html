@@ -163,7 +163,7 @@ const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 200) : m
 const dbg = m => { if (!/debug/.test(location.search + location.hash)) return; let d = document.getElementById('dbg'); if (!d) { d = document.createElement('div'); d.id = 'dbg'; d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#fff;color:#000;font:14px monospace;padding:8px;white-space:pre-wrap'; document.body.appendChild(d); } d.textContent += m + '\n'; };
 /* send the wish to Ju's inbox; if the normal way is blocked, fall back to a plain link request, then check it arrived */
 async function deliverWish(text) {
-  const base = 'https://ntfy.sh/ju-lizzie-892097e873', title = encodeURIComponent('Lizzie New Year wish');
+  const base = 'https://ntfy.sh/lizzie-wish-7cb290ac41', title = encodeURIComponent('Lizzie New Year wish');
   dbg('page v24 · sending wish…');
   let ok = false;
   try { const r = await fetch(`${base}?title=${title}&tags=sparkles`, {method: 'POST', body: text}); dbg('POST: HTTP ' + r.status); ok = r.ok; }
