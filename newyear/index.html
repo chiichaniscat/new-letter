@@ -379,7 +379,7 @@ async function finale() {
 
 box.onclick = next;
 box.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } };
-document.getElementById('win').innerHTML = sprite(['bbbbbbbbbbbbbbbbbb', 'bffffffffffffffffb', 'bfggggggggggggtgfb', 'bfgggsggggggsggtfb', 'bfgggssssssssgggfb', 'bfggssssssssssggfb', 'bfggsshysshyssggfb', 'bfggssyyooyyssggfb', 'bfggspsssssspsggfb', 'bfggssssssssssggfb', 'bfgggssssssssgggfb', 'bfgggggoggogggggfb', 'bffffffffffffffffb', 'bbbbbbbbbbbbbbbbbb'], {b: '#2a1d14', f: '#7a5535', g: '#2f4596', s: '#1a2358', y: '#fff1b0', h: '#ffffff', o: '#e0a33a', p: '#c97a92', t: '#cfe0ff'}, 'A window with a round little silhouette peeking in');
+document.getElementById('win').innerHTML = sprite(['bbbbbbbbbbbbbbbbbb', 'bffffffffffffffffb', 'bfggggggggggggtgfb', 'bfgggsggggggsggtfb', 'bfgggssssssssgggfb', 'bfggssssssssssggfb', 'bfggsssyssysssggfb', 'bfggssssssssssggfb', 'bfggssssssssssggfb', 'bfggssssssssssggfb', 'bfgggssssssssgggfb', 'bfgggggsggsgggggfb', 'bffffffffffffffffb', 'bbbbbbbbbbbbbbbbbb'], {b: '#2a1d14', f: '#7a5535', g: '#2f4596', s: '#0a0f2a', y: '#fff1b0', t: '#cfe0ff'}, 'A window with a little round shadow peeking in');
 document.getElementById('go').onclick = () => { document.getElementById('start').remove(); next(); };
 box.classList.add('hide');
 
