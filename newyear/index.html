@@ -205,25 +205,36 @@ function burst(x, y, cols) {
   for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, v = 2 + Math.random() * 2.6; parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 70 + Math.random() * 30, c: cols[i % cols.length]}); }
 }
 let form = [], rockets = [];
+/* a hand-made 5x9 pixel font, so every letter stays readable as firework dots */
+const GLYPH = {
+  H: ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#', '.....', '.....'],
+  a: ['.....', '.....', '.###.', '....#', '.####', '#...#', '.####', '.....', '.....'],
+  p: ['.....', '.....', '####.', '#...#', '#...#', '#...#', '####.', '#....', '#....'],
+  y: ['.....', '.....', '#...#', '#...#', '#...#', '#...#', '.####', '....#', '.###.'],
+  N: ['#...#', '##..#', '#.#.#', '#.#.#', '#..##', '#...#', '#...#', '.....', '.....'],
+  e: ['.....', '.....', '.###.', '#...#', '#####', '#....', '.###.', '.....', '.....'],
+  w: ['.....', '.....', '#...#', '#...#', '#.#.#', '#.#.#', '.#.#.', '.....', '.....'],
+  Y: ['#...#', '#...#', '.#.#.', '..#..', '..#..', '..#..', '..#..', '.....', '.....'],
+  r: ['.....', '.....', '#.##.', '##..#', '#....', '#....', '#....', '.....', '.....'],
+  '!': ['#', '#', '#', '#', '#', '.', '#', '.', '.'],
+  ' ': ['..', '..', '..', '..', '..', '..', '..', '..', '..']
+};
+const lineCols = t => [...t].reduce((n, c, k) => n + GLYPH[c][0].length + (k ? 1 : 0), 0);
 function textPoints(text, cy) {
-  const fs = Math.min(60, innerWidth * .095), oc = document.createElement('canvas'), H = Math.ceil(fs * 2);
-  oc.width = innerWidth; oc.height = H; const o = oc.getContext('2d');
-  const bang = text.endsWith('!'), body = bang ? text.slice(0, -1) : text, st = Math.max(3, Math.round(fs / 13));
-  o.font = `600 ${fs}px "Pixelify Sans", sans-serif`; o.textBaseline = 'middle'; o.fillStyle = '#fff';
-  const gap = Math.max(st, fs * .12), chars = [...body];
-  const w = chars.reduce((t, c, k) => t + o.measureText(c).width + (k < chars.length - 1 ? gap : 0), 0), extra = bang ? st * 3 : 0;
-  const x0 = Math.round((innerWidth - w - extra) / 2);
-  let cx = x0; for (const c of chars) { o.fillText(c, cx, H / 2); cx += o.measureText(c).width + gap; }
-  const d = o.getImageData(0, 0, innerWidth, H).data, cols = ['#ffd84a', '#ffe27a', '#fff1b0', '#ffb347'], pts = [];
-  const hit = (x0, y0) => { for (let yy = y0; yy < Math.min(H, y0 + st); yy++) for (let xx = x0; xx < Math.min(innerWidth, x0 + st); xx++) if (d[(yy * innerWidth + xx) * 4 + 3] > 140) return true; return false; };
-  for (let y = 0; y < H; y += st) for (let x = 0; x < innerWidth; x += st) if (hit(x, y)) pts.push({tx: x, ty: cy - H / 2 + y, c: cols[pts.length % 4], s: st - 1});
-  if (bang) {
-    const asc = o.measureText('H').actualBoundingBoxAscent || fs * .7, snap = v => Math.round(v / st) * st;
-    const bx = snap(x0 + w + st * 2), top = snap(H / 2 - asc / 2), bot = snap(H / 2 + asc / 2) - st;
-    for (let y = top; y <= bot - st * 2; y += st) pts.push({tx: bx, ty: cy - H / 2 + y, c: cols[pts.length % 4], s: st - .6});
-    pts.push({tx: bx, ty: cy - H / 2 + bot, c: '#fff1b0', s: st - .6});
-  }
-  return {pts, fs};
+  const one = lineCols(text), maxW = Math.min(innerWidth * .9, 900);
+  let lines = [text], cell = Math.floor(maxW / one);
+  if (cell < 6 && text.includes(' ')) { const k = text.indexOf(' '); lines = [text.slice(0, k), text.slice(k + 1)]; cell = Math.floor(maxW / Math.max(...lines.map(lineCols))); }
+  cell = Math.max(3, Math.min(cell, 10));
+  const lh = 10 * cell, top = cy - lines.length * lh / 2, cols = ['#ffd84a', '#ffe27a', '#fff1b0', '#ffb347'], pts = [];
+  lines.forEach((ln, li) => {
+    let x = Math.round(innerWidth / 2 - lineCols(ln) * cell / 2);
+    for (const ch of ln) {
+      const g = GLYPH[ch];
+      g.forEach((row, ry) => [...row].forEach((v, rx) => { if (v === '#') pts.push({tx: x + rx * cell, ty: top + li * lh + ry * cell, c: ch === '!' && ry === 6 ? '#fff1b0' : cols[pts.length % 4], s: cell - 1}); }));
+      x += (g[0].length + 1) * cell;
+    }
+  });
+  return {pts, bottom: top + lines.length * lh};
 }
 function spritePoints(rows, pal, cx, cy, size) {
   const cell = size / rows[0].length, pts = [];
@@ -348,13 +359,14 @@ async function finale() {
   miniOn = true;
   setTimeout(() => document.getElementById('lw').classList.add('drift'), reduce ? 0 : 12000);
   await wait(6500);
-  try { await document.fonts.load('600 40px "Pixelify Sans"'); } catch (e) {}
-  const tcy = innerHeight * .27, {pts, fs} = textPoints('Happy New Year!', tcy);
-  launch(pts, innerWidth / 2, tcy);
+    const lanBottom = document.getElementById('lan').getBoundingClientRect().bottom;
+  const probe = textPoints('Happy New Year!', 0), blockH = probe.bottom - Math.min(...probe.pts.map(q => q.ty));
+  const tcy = Math.max(innerHeight * .27, lanBottom + 18 + blockH / 2), T = textPoints('Happy New Year!', tcy);
+  launch(T.pts, innerWidth / 2, tcy);
   setTimeout(() => document.getElementById('moon').classList.add('happy'), reduce ? 0 : 700);
-  const hny = document.getElementById('hny'); hny.style.top = (tcy + fs * .75) + 'px';
+  const hny = document.getElementById('hny'); hny.style.top = (T.bottom + 2) + 'px';
   await wait(1800); hny.classList.add('on');
-  const size = Math.min(innerWidth * .27, 128), dcy = tcy + fs * 1.6 + size * .65;
+  const size = Math.min(innerWidth * .27, 128), dcy = T.bottom + 44 + size * .55;
   launch(spritePoints(DUCK, {s: '#8a6a3e', b: '#7a5a1e', y: '#ffd84a', Y: '#e9b92c', k: '#1b1f33', o: '#ff9f43', p: '#ffb3b3'}, innerWidth / 2 - size * .68, dcy, size), innerWidth / 2 - size * .68, dcy);
   await wait(500);
   launch(spritePoints(BERRY, {g: '#5cb85c', r: '#e0424f', w: '#ffe1e1', b: '#a8506a', y: '#ffb6c8', Y: '#f08fab', k: '#1b1f33', o: '#ff8fa3', p: '#ff7f9e'}, innerWidth / 2 + size * .68, dcy, size), innerWidth / 2 + size * .68, dcy);
