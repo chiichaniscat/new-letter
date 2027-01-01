@@ -159,6 +159,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;',
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 200) : ms));
 
+/* add ?debug to the address to see whether the wish was delivered */
+const dbg = m => { if (!/debug/.test(location.search)) return; let d = document.getElementById('dbg'); if (!d) { d = document.createElement('div'); d.id = 'dbg'; d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#fff;color:#000;font:14px monospace;padding:8px;white-space:pre-wrap'; document.body.appendChild(d); } d.textContent += m + '\n'; };
 /* ---------- pixel sprites ---------- */
 function sprite(rows, pal, label) {
   const h = rows.length, w = rows[0].length; let r = '';
@@ -345,7 +347,7 @@ function wishStep() {
   const wt = document.getElementById('wt'), wish = document.getElementById('wish');
   wt.oninput = () => { wishText = wt.value; wish.textContent = wishText || '…'; wish.classList.toggle('ph', !wishText); document.getElementById('ct').textContent = `${wishText.length}/120`; fitWish(); };
   document.getElementById('wd').onclick = () => { if (!wt.value.trim()) { wt.focus(); return; } wishText = wt.value.trim(); wish.textContent = wishText; w.remove(); busy = false;
-    const sendWish = (n) => fetch('https://ntfy.sh/ju-lizzie-892097e873?title=' + encodeURIComponent('Lizzie New Year wish') + '&tags=sparkles', {method: 'POST', body: wishText, mode: 'cors'}).then(r => { if (!r.ok && n < 2) setTimeout(() => sendWish(n + 1), 1500); }).catch(() => { if (n < 2) setTimeout(() => sendWish(n + 1), 1500); });
+    const sendWish = (n) => fetch('https://ntfy.sh/ju-lizzie-892097e873?title=' + encodeURIComponent('Lizzie New Year wish') + '&tags=sparkles', {method: 'POST', body: wishText, mode: 'cors'}).then(r => { dbg('try ' + (n + 1) + ': HTTP ' + r.status); if (!r.ok && n < 2) setTimeout(() => sendWish(n + 1), 1500); }).catch(er => { dbg('try ' + (n + 1) + ' failed: ' + (er && er.message)); if (n < 2) setTimeout(() => sendWish(n + 1), 1500); });
     sendWish(0);
     next(); };
   setTimeout(() => wt.focus(), 300);
