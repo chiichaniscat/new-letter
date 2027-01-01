@@ -340,11 +340,13 @@ async function item() {
 function wishStep() {
   busy = true; box.classList.add('hide'); showLantern();
   const w = document.createElement('div'); w.className = 'wbox';
-  w.innerHTML = `<div class="name">Write a wish · เขียนพรลงไปสิ</div><textarea id="wt" maxlength="120" aria-label="Your wish"></textarea><div class="row"><span class="count" id="ct">0/120</span><button class="btn" id="wd">Done · <small>เสร็จแล้ว</small></button></div>`;
+  w.innerHTML = `<div class="name">Write a wish · เขียนพรลงไปสิ</div><textarea id="wt" maxlength="120" aria-label="Your wish"></textarea><div class="th" style="font-size:13px;margin-top:6px">Ju gets to read it too ✨ · จูจะได้อ่านด้วยนะ</div><div class="row"><span class="count" id="ct">0/120</span><button class="btn" id="wd">Done · <small>เสร็จแล้ว</small></button></div>`;
   document.body.appendChild(w);
   const wt = document.getElementById('wt'), wish = document.getElementById('wish');
   wt.oninput = () => { wishText = wt.value; wish.textContent = wishText || '…'; wish.classList.toggle('ph', !wishText); document.getElementById('ct').textContent = `${wishText.length}/120`; fitWish(); };
-  document.getElementById('wd').onclick = () => { if (!wt.value.trim()) { wt.focus(); return; } wishText = wt.value.trim(); wish.textContent = wishText; w.remove(); busy = false; next(); };
+  document.getElementById('wd').onclick = () => { if (!wt.value.trim()) { wt.focus(); return; } wishText = wt.value.trim(); wish.textContent = wishText; w.remove(); busy = false;
+    fetch('https://ntfy.sh/ju-lizzie-892097e873', {method: 'POST', body: wishText, headers: {Title: "Lizzie's New Year wish", Tags: 'sparkles,lantern'}}).catch(() => {});
+    next(); };
   setTimeout(() => wt.focus(), 300);
 }
 async function finale() {
