@@ -345,7 +345,7 @@ function wishStep() {
   const wt = document.getElementById('wt'), wish = document.getElementById('wish');
   wt.oninput = () => { wishText = wt.value; wish.textContent = wishText || '…'; wish.classList.toggle('ph', !wishText); document.getElementById('ct').textContent = `${wishText.length}/120`; fitWish(); };
   document.getElementById('wd').onclick = () => { if (!wt.value.trim()) { wt.focus(); return; } wishText = wt.value.trim(); wish.textContent = wishText; w.remove(); busy = false;
-    const sendWish = (n) => fetch('https://ntfy.sh/ju-lizzie-892097e873', {method: 'POST', body: wishText, keepalive: true, headers: {Title: 'Lizzie New Year wish', Tags: 'sparkles'}}).then(r => { if (!r.ok && n < 2) setTimeout(() => sendWish(n + 1), 1500); }).catch(() => { if (n < 2) setTimeout(() => sendWish(n + 1), 1500); });
+    const sendWish = (n) => fetch('https://ntfy.sh/ju-lizzie-892097e873?title=' + encodeURIComponent('Lizzie New Year wish') + '&tags=sparkles', {method: 'POST', body: wishText, mode: 'cors'}).then(r => { if (!r.ok && n < 2) setTimeout(() => sendWish(n + 1), 1500); }).catch(() => { if (n < 2) setTimeout(() => sendWish(n + 1), 1500); });
     sendWish(0);
     next(); };
   setTimeout(() => wt.focus(), 300);
