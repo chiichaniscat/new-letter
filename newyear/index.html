@@ -338,13 +338,16 @@ async function finale() {
   busy = true; box.classList.add('hide');
   const lan = document.getElementById('lan'); lan.classList.add('lit');
   await wait(1600);
-  const r = lan.getBoundingClientRect(), sc = .26;
-  lan.style.setProperty('--fx', Math.round(innerWidth * .8 - (r.left + r.width / 2)) + 'px');
-  lan.style.setProperty('--fy', Math.round(Math.max(64, innerHeight * .12) + r.height * sc / 2 - (r.top + r.height / 2)) + 'px');
-  void lan.offsetWidth;
-  lan.classList.add('fly'); miniOn = true;
-  setTimeout(() => document.getElementById('lw').classList.add('drift'), reduce ? 0 : 7000);
-  await wait(3600);
+  /* float up high, just below the moon, shrinking all the way, then keep drifting */
+  const r = lan.getBoundingClientRect(), mr = document.getElementById('moon').getBoundingClientRect(), sc = .14;
+  const dx = Math.round(innerWidth * .78 - (r.left + r.width / 2));
+  const dy = Math.round(mr.bottom + 40 + r.height * sc / 2 - (r.top + r.height / 2));
+  lan.style.transition = 'none';
+  lan.animate([{transform: 'translate(0,0) scale(1)'}, {transform: `translate(${dx * .35}px,${dy * .55}px) scale(.5)`, offset: .45}, {transform: `translate(${dx}px,${dy}px) scale(${sc})`}],
+    {duration: reduce ? 1 : 12000, easing: 'cubic-bezier(.35,0,.25,1)', fill: 'forwards'});
+  miniOn = true;
+  setTimeout(() => document.getElementById('lw').classList.add('drift'), reduce ? 0 : 12000);
+  await wait(6500);
   try { await document.fonts.load('600 40px "Pixelify Sans"'); } catch (e) {}
   const tcy = innerHeight * .27, {pts, fs} = textPoints('Happy New Year!', tcy);
   launch(pts, innerWidth / 2, tcy);
