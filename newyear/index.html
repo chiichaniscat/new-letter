@@ -49,12 +49,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 </svg>
 
 <style>
+.moon .m-smile{display:none}.moon.happy .m-smile{display:inline}.moon.happy .m-flat{display:none}
 .moon{position:fixed;top:max(18px,3vh);left:max(16px,4vw);width:clamp(40px,11vw,58px);z-index:1;opacity:.85;filter:drop-shadow(0 0 10px rgba(255,240,190,.35));animation:bob 3s steps(2) infinite;pointer-events:none}
 </style>
-<svg class="moon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+<svg class="moon" id="moon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
   <path d="M4 0h4v1h2v1h1v2h1v4h-1v2h-1v1H8v1H4v-1H2v-1H1V8H0V4h1V2h1V1h2z" fill="#fff4c7"/>
   <path d="M6 1h2v1h1v1h1v2h1v2h-1v2H9v1H8v1H6v-1h1v-1h1V8h1V4H8V3H7V2H6z" fill="#ffe08a"/>
-  <path d="M2 5h2v1H2zM6 5h2v1H6z" fill="#6b5a3a"/><path d="M4 7h2v1H4z" fill="#6b5a3a"/>
+  <path d="M2 5h2v1H2zM6 5h2v1H6z" fill="#6b5a3a"/><path class="m-flat" d="M4 7h2v1H4z" fill="#6b5a3a"/><path class="m-smile" d="M3 7h1v1H3zM6 7h1v1H6zM4 8h2v1H4z" fill="#6b5a3a"/>
   <path d="M1 6h1v1H1zM8 6h1v1H8z" fill="#ffb3b3"/>
   <path d="M3 3h1v1H3z" fill="#ffffff" opacity=".7"/>
 </svg>
@@ -201,7 +202,8 @@ function textPoints(text, cy) {
   oc.width = innerWidth; oc.height = H; const o = oc.getContext('2d');
   o.font = `600 ${fs}px "Pixelify Sans", sans-serif`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#fff'; o.fillText(text, innerWidth / 2, H / 2);
   const d = o.getImageData(0, 0, innerWidth, H).data, st = Math.max(3, Math.round(fs / 13)), cols = ['#ffd84a', '#ffe27a', '#fff1b0', '#ffb347'], pts = [];
-  for (let y = 0; y < H; y += st) for (let x = 0; x < innerWidth; x += st) if (d[(y * innerWidth + x) * 4 + 3] > 120) pts.push({tx: x, ty: cy - H / 2 + y, c: cols[pts.length % 4], s: st - .6});
+  const hit = (x0, y0) => { for (let yy = y0; yy < Math.min(H, y0 + st); yy++) for (let xx = x0; xx < Math.min(innerWidth, x0 + st); xx++) if (d[(yy * innerWidth + xx) * 4 + 3] > 140) return true; return false; };
+  for (let y = 0; y < H; y += st) for (let x = 0; x < innerWidth; x += st) if (hit(x, y)) pts.push({tx: x, ty: cy - H / 2 + y, c: cols[pts.length % 4], s: st - .6});
   return {pts, fs};
 }
 function spritePoints(rows, pal, cx, cy, size) {
@@ -323,6 +325,7 @@ async function finale() {
   try { await document.fonts.load('600 40px "Pixelify Sans"'); } catch (e) {}
   const tcy = innerHeight * .27, {pts, fs} = textPoints('Happy New Year!', tcy);
   launch(pts, innerWidth / 2, tcy);
+  setTimeout(() => document.getElementById('moon').classList.add('happy'), reduce ? 0 : 700);
   const hny = document.getElementById('hny'); hny.style.top = (tcy + fs * .75) + 'px';
   await wait(1800); hny.classList.add('on');
   const size = Math.min(innerWidth * .27, 128), dcy = tcy + fs * 1.6 + size * .65;
