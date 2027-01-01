@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Happy New Year, Lizzie</title>
 <meta name="claude:search" content="A short pixel-art story game for New Year. A mysterious white owl talks in a game dialogue box, conjures a sky lantern, and asks the reader to write a wish on it in handwriting. The lantern is lit and floats into a starry sky, then pixel fireworks spell Happy New Year and two banana-duck faces pop up. English with a Thai line under each.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,6 +62,11 @@ button{font:inherit;color:inherit;cursor:pointer}
   <path d="M1 6h1v1H1zM8 6h1v1H8z" fill="#ffb3b3"/>
   <path d="M3 3h1v1H3z" fill="#ffffff" opacity=".7"/>
 </svg>
+<style>
+.fs{position:fixed;top:max(14px,2.5vh);right:max(14px,3vw);z-index:10;width:44px;height:44px;border:0;padding:10px;background:rgba(20,29,79,.7);box-shadow:0 0 0 3px #070b26,0 0 0 5px #3b4fa8;display:grid;place-items:center}
+.fs svg{width:22px;height:22px}
+</style>
+<button class="fs hide" id="fs" aria-label="Full screen"><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path id="fsi" d="M0 0h4v1H1v3H0zM7 0h4v4h-1V1H7zM0 7h1v3h3v1H0zM10 7h1v4H7v-1h3z" fill="#e9f1ff"/></svg></button>
 <div class="stage" id="stage" aria-live="polite"></div>
 
 <style>
@@ -103,9 +111,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lan.lit .paper{box-shadow:inset 0 0 60px rgba(255,170,60,.7)}
 .lan.lit{filter:drop-shadow(0 0 24px rgba(255,190,80,.75)) drop-shadow(0 0 60px rgba(255,160,60,.4))}
 .lan.lit .paper{background:linear-gradient(90deg,#ffc978,#ffe6ad 30%,#fff4d2 55%,#ffe6ad 75%,#ffbf66)}
-.lan.fly{transform:translate(27vw,-42vh) scale(.26)}
-.lan.drift{animation:drift 9s ease-in-out infinite}
-@keyframes drift{0%,100%{translate:0 0}25%{translate:10px -8px}50%{translate:-6px -14px}75%{translate:-12px -4px}}
+.lan.fly{transform:translate(var(--fx,0px),var(--fy,-300px)) scale(.26)}
+.lanwrap.drift{animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0)}25%{transform:translate(10px,-8px)}50%{transform:translate(-6px,-14px)}75%{transform:translate(-12px,-4px)}}
 .wish,.ju{flex:none;position:relative;font-family:Sriracha,Mali,cursive;color:#1d1d22;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap;text-align:center}
 .wish{font-size:26px;min-height:1.3em}
 .ju{font-size:18px;padding-top:10px;opacity:0;transition:opacity .9s}
@@ -279,7 +287,7 @@ function showOwl(pose) {
   stage.innerHTML = `<div class="owlwrap"><div class="owl ${pose === 'back' ? 'back' : ''}" id="owl">${sprite(pose === 'back' ? OWL_BACK : OWL_FRONT, OWLP, pose === 'back' ? 'The white owl turns and looks up at the sky' : 'A mysterious white owl')}</div><div class="post">${POST}</div></div>`;
 }
 function showLantern() {
-  stage.innerHTML = `<div class="lan" id="lan" role="img" aria-label="A tall paper sky lantern"><div class="paper"><div class="wish ${wishText ? '' : 'ph'}" id="wish">${wishText ? esc(wishText) : '…'}</div><div class="ju" id="ju">ขอให้คำขอของคนข้างบนเป็นจริง\nHave a fantastic year ahead!</div></div><div class="ring"></div><div class="flame"></div></div>`;
+  stage.innerHTML = `<div class="lanwrap" id="lw"><div class="lan" id="lan" role="img" aria-label="A tall paper sky lantern"><div class="paper"><div class="wish ${wishText ? '' : 'ph'}" id="wish">${wishText ? esc(wishText) : '…'}</div><div class="ju" id="ju">ขอให้คำขอของคนข้างบนเป็นจริง\nHave a fantastic year ahead!</div></div><div class="ring"></div><div class="flame"></div></div></div>`;
   fitWish();
 }
 function fitWish() {
@@ -330,8 +338,12 @@ async function finale() {
   busy = true; box.classList.add('hide');
   const lan = document.getElementById('lan'); lan.classList.add('lit');
   await wait(1600);
+  const r = lan.getBoundingClientRect(), sc = .26;
+  lan.style.setProperty('--fx', Math.round(innerWidth * .8 - (r.left + r.width / 2)) + 'px');
+  lan.style.setProperty('--fy', Math.round(Math.max(64, innerHeight * .12) + r.height * sc / 2 - (r.top + r.height / 2)) + 'px');
+  void lan.offsetWidth;
   lan.classList.add('fly'); miniOn = true;
-  setTimeout(() => lan.classList.add('drift'), reduce ? 0 : 7000);
+  setTimeout(() => document.getElementById('lw').classList.add('drift'), reduce ? 0 : 7000);
   await wait(3600);
   try { await document.fonts.load('600 40px "Pixelify Sans"'); } catch (e) {}
   const tcy = innerHeight * .27, {pts, fs} = textPoints('Happy New Year!', tcy);
@@ -352,6 +364,20 @@ box.onclick = next;
 box.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } };
 document.getElementById('go').onclick = () => { document.getElementById('start').remove(); next(); };
 box.classList.add('hide');
+
+/* full screen, where the browser allows it */
+const root = document.documentElement, fsb = document.getElementById('fs');
+const canFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+if (canFs) fsb.classList.remove('hide');
+fsb.onclick = () => {
+  try {
+    if (isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+  } catch (e) {}
+};
+const fsIcon = () => { document.getElementById('fsi').setAttribute('d', isFs() ? 'M3 0h1v4H0V3h3zM7 0h1v3h3v1H7zM0 7h4v4H3V8H0zM7 7h4v1H8v3H7z' : 'M0 0h4v1H1v3H0zM7 0h4v4h-1V1H7zM0 7h1v3h3v1H0zM10 7h1v4H7v-1h3z'); fsb.setAttribute('aria-label', isFs() ? 'Exit full screen' : 'Full screen'); setTimeout(sizeSky, 200); };
+document.addEventListener('fullscreenchange', fsIcon); document.addEventListener('webkitfullscreenchange', fsIcon);
 }
 </script>
 </body>
