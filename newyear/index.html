@@ -128,12 +128,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hny{position:fixed;left:0;right:0;top:0;z-index:7;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.2s steps(6)}
 .hny.on{opacity:1}
 .hny .th{font-size:17px;color:#ffeeb0;margin-top:6px}
-.again{white-space:nowrap;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:8;opacity:0;transition:opacity 1s;pointer-events:none}
-.again.on{opacity:1;pointer-events:auto}
+.again{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(92vw,520px);z-index:8;text-align:center;line-height:1.7;background:#141d4f;padding:12px 16px;box-shadow:0 0 0 4px #070b26,0 0 0 7px var(--gold),0 0 0 10px #070b26;opacity:0;transition:opacity 1.2s steps(6);pointer-events:none}
+.again.on{opacity:1}
 </style>
 <div class="hny" id="hny"><div class="th">สวัสดีปีใหม่!</div></div>
 <p class="sr" id="srmsg" style="position:absolute;left:-9999px">Happy New Year! Fireworks draw the words and two banana-duck faces in the sky.</p>
-<button class="btn again" id="again">Watch again · <small>ดูอีกครั้ง</small></button>
+<div class="again" id="again"><span class="th" style="color:#fff3c4;font-size:16px">ปีนี้ก็ขอฝากเนื้อฝากตัวด้วยนะคะ</span><br><span style="font-family:'Hiragino Maru Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif;font-size:16px">今年もよろしくお願いします :)</span></div>
 
 <div class="start" id="start">
   <div>
@@ -340,7 +340,6 @@ async function finale() {
 box.onclick = next;
 box.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } };
 document.getElementById('go').onclick = () => { document.getElementById('start').remove(); next(); };
-document.getElementById('again').onclick = () => location.reload();
 box.classList.add('hide');
 }
 </script>
