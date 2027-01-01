@@ -198,12 +198,23 @@ function burst(x, y, cols) {
 }
 let form = [], rockets = [];
 function textPoints(text, cy) {
-  const fs = Math.min(64, innerWidth * .115), oc = document.createElement('canvas'), H = Math.ceil(fs * 2);
+  const fs = Math.min(60, innerWidth * .095), oc = document.createElement('canvas'), H = Math.ceil(fs * 2);
   oc.width = innerWidth; oc.height = H; const o = oc.getContext('2d');
-  o.font = `600 ${fs}px "Pixelify Sans", sans-serif`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#fff'; o.fillText(text, innerWidth / 2, H / 2);
-  const d = o.getImageData(0, 0, innerWidth, H).data, st = Math.max(3, Math.round(fs / 13)), cols = ['#ffd84a', '#ffe27a', '#fff1b0', '#ffb347'], pts = [];
+  const bang = text.endsWith('!'), body = bang ? text.slice(0, -1) : text, st = Math.max(3, Math.round(fs / 13));
+  o.font = `600 ${fs}px "Pixelify Sans", sans-serif`; o.textBaseline = 'middle'; o.fillStyle = '#fff';
+  const gap = Math.max(st, fs * .12), chars = [...body];
+  const w = chars.reduce((t, c, k) => t + o.measureText(c).width + (k < chars.length - 1 ? gap : 0), 0), extra = bang ? st * 3 : 0;
+  const x0 = Math.round((innerWidth - w - extra) / 2);
+  let cx = x0; for (const c of chars) { o.fillText(c, cx, H / 2); cx += o.measureText(c).width + gap; }
+  const d = o.getImageData(0, 0, innerWidth, H).data, cols = ['#ffd84a', '#ffe27a', '#fff1b0', '#ffb347'], pts = [];
   const hit = (x0, y0) => { for (let yy = y0; yy < Math.min(H, y0 + st); yy++) for (let xx = x0; xx < Math.min(innerWidth, x0 + st); xx++) if (d[(yy * innerWidth + xx) * 4 + 3] > 140) return true; return false; };
-  for (let y = 0; y < H; y += st) for (let x = 0; x < innerWidth; x += st) if (hit(x, y)) pts.push({tx: x, ty: cy - H / 2 + y, c: cols[pts.length % 4], s: st - .6});
+  for (let y = 0; y < H; y += st) for (let x = 0; x < innerWidth; x += st) if (hit(x, y)) pts.push({tx: x, ty: cy - H / 2 + y, c: cols[pts.length % 4], s: st - 1});
+  if (bang) {
+    const asc = o.measureText('H').actualBoundingBoxAscent || fs * .7, snap = v => Math.round(v / st) * st;
+    const bx = snap(x0 + w + st * 2), top = snap(H / 2 - asc / 2), bot = snap(H / 2 + asc / 2) - st;
+    for (let y = top; y <= bot - st * 2; y += st) pts.push({tx: bx, ty: cy - H / 2 + y, c: cols[pts.length % 4], s: st - .6});
+    pts.push({tx: bx, ty: cy - H / 2 + bot, c: '#fff1b0', s: st - .6});
+  }
   return {pts, fs};
 }
 function spritePoints(rows, pal, cx, cy, size) {
