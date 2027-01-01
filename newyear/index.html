@@ -266,7 +266,7 @@ function showOwl(pose) {
   stage.innerHTML = `<div class="owlwrap"><div class="owl ${pose === 'back' ? 'back' : ''}" id="owl">${sprite(pose === 'back' ? OWL_BACK : OWL_FRONT, OWLP, pose === 'back' ? 'The white owl turns and looks up at the sky' : 'A mysterious white owl')}</div><div class="post">${POST}</div></div>`;
 }
 function showLantern() {
-  stage.innerHTML = `<div class="lan" id="lan" role="img" aria-label="A tall paper sky lantern"><div class="paper"><div class="wish ${wishText ? '' : 'ph'}" id="wish">${wishText ? esc(wishText) : '…'}</div><div class="ju" id="ju">ขอให้คำขอของ ↑ เป็นจริง\nHave a fantastic year ahead!</div></div><div class="ring"></div><div class="flame"></div></div>`;
+  stage.innerHTML = `<div class="lan" id="lan" role="img" aria-label="A tall paper sky lantern"><div class="paper"><div class="wish ${wishText ? '' : 'ph'}" id="wish">${wishText ? esc(wishText) : '…'}</div><div class="ju" id="ju">ขอให้คำขอของคนข้างบนเป็นจริง\nHave a fantastic year ahead!</div></div><div class="ring"></div><div class="flame"></div></div>`;
   fitWish();
 }
 function fitWish() {
