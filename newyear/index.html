@@ -161,23 +161,12 @@ const wait = ms => new Promise(r => setTimeout(r, reduce ? Math.min(ms, 200) : m
 
 /* add ?debug to the address to see whether the wish was delivered */
 const dbg = m => { if (!/debug/.test(location.search + location.hash)) return; let d = document.getElementById('dbg'); if (!d) { d = document.createElement('div'); d.id = 'dbg'; d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#fff;color:#000;font:14px monospace;padding:8px;white-space:pre-wrap'; document.body.appendChild(d); } d.textContent += m + '\n'; };
-/* send the wish to Ju's inbox; if the normal way is blocked, fall back to a plain link request, then check it arrived */
+/* send the wish into Ju's Google Form, quietly in the background */
 async function deliverWish(text) {
-  const base = 'https://ntfy.sh/lizzie-wish-7cb290ac41', title = encodeURIComponent('Lizzie New Year wish');
-  dbg('page v24 · sending wish…');
-  let ok = false;
-  try { const r = await fetch(`${base}?title=${title}&tags=sparkles`, {method: 'POST', body: text}); dbg('POST: HTTP ' + r.status); ok = r.ok; }
-  catch (e) { dbg('POST failed: ' + (e && e.message)); }
-  if (!ok) {
-    const q = `${base}/publish?title=${title}&tags=sparkles&message=${encodeURIComponent(text)}`;
-    try { await fetch(q, {mode: 'no-cors'}); dbg('GET sent'); }
-    catch (e) { dbg('GET failed: ' + (e && e.message) + ' · trying image'); const im = new Image(); im.src = q; }
-  }
-  await new Promise(r => setTimeout(r, 2500));
-  try {
-    const r = await fetch(`${base}/json?poll=1&since=5m`), t = await r.text();
-    dbg(t.includes(JSON.stringify(text).slice(1, -1)) || t.includes(text) ? '✓ confirmed on server' : '✗ not found on server (HTTP ' + r.status + ')');
-  } catch (e) { dbg('check failed: ' + (e && e.message)); }
+  const body = new URLSearchParams({'entry.1039180268': text});
+  dbg('page v25 · sending wish to the form…');
+  try { await fetch('https://docs.google.com/forms/d/e/1FAIpQLSf8ozevB6Hb1VmUEIByp8T9q-b067TwhGl26msSfUDk4i5k9A/formResponse', {method: 'POST', mode: 'no-cors', body}); dbg('✓ sent to the form'); }
+  catch (e) { dbg('✗ send failed: ' + (e && e.message)); }
 }
 /* ---------- pixel sprites ---------- */
 function sprite(rows, pal, label) {
@@ -404,7 +393,7 @@ box.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefaul
 document.getElementById('win').innerHTML = sprite(['bbbbbbbbbbbbbbbbbb', 'bffffffffffffffffb', 'bfggggggggggggtgfb', 'bfgggsggggggsggtfb', 'bfgggssssssssgggfb', 'bfggssssssssssggfb', 'bfggsssyssysssggfb', 'bfggssssssssssggfb', 'bfggssssssssssggfb', 'bfggssssssssssggfb', 'bfgggssssssssgggfb', 'bfgggggsggsgggggfb', 'bffffffffffffffffb', 'bbbbbbbbbbbbbbbbbb'], {b: '#2a1d14', f: '#7a5535', g: '#2f4596', s: '#0a0f2a', y: '#fff1b0', t: '#cfe0ff'}, 'A window with a little round shadow peeking in');
 document.getElementById('go').onclick = () => { document.getElementById('start').remove(); next(); };
 box.classList.add('hide');
-dbg('debug on · page v24');
+dbg('debug on · page v25');
 
 /* full screen, where the browser allows it */
 const root = document.documentElement, fsb = document.getElementById('fs');
